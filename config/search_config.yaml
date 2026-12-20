@@ -1,0 +1,69 @@
+project:
+  slug: "2026_digital_government_citizen_trust"
+  title_en: "When Does Digital Government Build Citizen Trust? A Cross-Level Meta-Regression and Panel Analysis of Institutional Governance and Digital Maturity"
+  title_ja: "デジタル行政サービスは市民の政府信頼を高めるのか？――制度的ガバナンスとデジタル成熟度の調整効果に関するクロスレベル・メタ回帰分析および国際パネル検証"
+  mode: "pilot"  # "pilot" or "full"
+  random_seed: 42
+
+literature_search:
+  publication_year_min: 2003
+  publication_year_max: 2026
+  databases:
+    - "Web of Science Core Collection (SSCI/ESCI)"
+    - "Scopus"
+    - "ProQuest / EBSCOhost"
+    - "OpenAlex API (filter + select)"
+    - "SSRN / OSF Preprints / dg.o / EGOV"
+  query_terms:
+    intervention:
+      - "e-government"
+      - "electronic government"
+      - "digital government"
+      - "digital public service*"
+      - "municipal DX"
+      - "smart governance"
+    outcome:
+      - "trust in government"
+      - "public trust"
+      - "citizen trust"
+      - "institutional trust"
+      - "political trust"
+    design:
+      - "survey"
+      - "empirical"
+      - "structural equation"
+      - "regression"
+      - "correlation"
+      - "experiment"
+
+picos:
+  population: "General citizens / local residents (exclude government employees only)"
+  intervention_exposure: "Digital government use, service quality, online transparency, or e-participation"
+  outcome: "Institutional trust in government, local government, or public agencies"
+  study_design: "Quantitative empirical studies reporting zero-order r, standardized beta, or convertible t/F/chi2 with N"
+  double_coding_min_kappa: 0.80
+
+macro_open_data:
+  merge_key:
+    - "iso3_country_code"
+    - "data_collection_year"
+  fallback_year_lag: 2  # If data collection year is unreported: publication_year - 2
+  sources:
+    un_ekap:
+      url: "https://ekap.desa.un.org/"
+      coverage: "2003-2026"
+      variables: ["EGDI", "OSI", "TII", "HCI", "EPI", "LOSI"]
+    world_bank_wgi:
+      url: "https://data360.worldbank.org/en/dataset/WB_WGI"
+      coverage: "1996-2025"
+      variables: ["GE", "CC", "VA", "RL", "RQ", "PV"]
+    oecd_trust_survey:
+      url: "https://www.oecd.org/en/data/datasets/oecd-trust-survey-data.html"
+      waves: [2021, 2023, 2025]
+      variables: ["trust_national_gov", "trust_local_gov", "trust_civil_service", "service_satisfaction", "responsiveness", "fairness", "political_voice"]
+
+analysis:
+  r_packages: ["metafor", "clubSandwich", "robumeta", "fixest"]
+  primary_effect_size: "fisher_z_from_r"
+  meta_model: "three_level_reml_with_cr2_rve"
+  panel_model: "two_way_fixed_effects_country_clustered_se"
