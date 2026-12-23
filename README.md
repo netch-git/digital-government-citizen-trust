@@ -20,14 +20,33 @@ This repository provides a reproducible research pipeline investigating the **e-
 - **Public Management Review** (Taylor & Francis, SSCI Q1) — Hybrid (Subscription APC free / Gold OA est. USD 2,950)
 - **Information Technology & People** (Emerald, SSCI Q1) — Hybrid (Subscription & Green OA free / Gold OA est. GBP 2,510)
 
+## Open in Google Colab (Hands-On Hybrid Execution)
+
+All heavy data retrieval, screening, statistical modeling (Python/GPU + R), and Quarto builds can be run directly in Google Colab to minimize IDE token usage:
+
+| Notebook | Runtime | Purpose | Launch |
+| :--- | :--- | :--- | :--- |
+| `01_macro_open_data_pipeline.ipynb` | Python 3 | Fetch & merge UN EKAP, World Bank WGI/WDI, OECD Trust Survey (`ISO3 × year`) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/netch-git/digital-government-citizen-trust/blob/main/notebooks/01_macro_open_data_pipeline.ipynb) |
+| `02_literature_search_and_screening.ipynb` | Python 3 (opt. T4 GPU) | OpenAlex structured `filter=`/`select=` retrieval, PRISMA deduplication, GPU PICOS pre-screening, verified BibTeX fetch | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/netch-git/digital-government-citizen-trust/blob/main/notebooks/02_literature_search_and_screening.ipynb) |
+| `03_meta_analysis_3level_r.ipynb` | **R (`ir`)** | 3-level REML + CR2 RVE meta-regression, heterogeneity, Egger/PET-PEESE/3PSM, LOO, 300 DPI plots | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/netch-git/digital-government-citizen-trust/blob/main/notebooks/03_meta_analysis_3level_r.ipynb) |
+| `04_oecd_panel_validation_r.ipynb` | **R (`ir`)** | OECD Trust Survey (2021/2023/2025) TWFE panel triangulation with country-clustered SE | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/netch-git/digital-government-citizen-trust/blob/main/notebooks/04_oecd_panel_validation_r.ipynb) |
+| `05_manuscript_audit_and_build.ipynb` | Python 3 | Run all submission gates, blind/camera-ready metadata toggle, Quarto render, submission ZIP | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/netch-git/digital-government-citizen-trust/blob/main/notebooks/05_manuscript_audit_and_build.ipynb) |
+
+See [`prompts/00_hybrid_workflow_guide.md`](prompts/00_hybrid_workflow_guide.md) for the complete pre-submission checklist and copy-paste prompts for Deep Research, database search strings, PDF coding, Reviewer-2 stress testing, and submission accessories.
+
 ## Folder Layout
 
-- Root files hold `GEMINI.md`, `.gitignore`, `CITATION.cff`, `LICENSE`, and `requirements.txt`.
-- `config/` keeps YAML search rules, date bounds, pilot flags, and PICOS screening criteria outside code (`config/search_config.yaml`).
-- `protocol/` stores the spun-out handoff specification (`protocol/handoff.md`) and future OSF/PRISMA-P preregistration drafts.
-- `literature/` stores screening records and extracted effect sizes while excluding copyrighted PDFs from Git.
-- `data/` separates raw downloads (`data/raw/`) from processed analytic tables (`data/processed/`), ignored in Git and shared as frozen release snapshots.
-- `src/`, `scripts/`, and `tests/` house numbered Python/R steps, metadata toggles, AI-style checks, and unit tests.
+- Root files hold `GEMINI.md`, `.gitignore`, `.env.example`, `CITATION.cff`, `LICENSE`, and `requirements.txt`.
+- `config/` keeps YAML search rules, coding schema (`coding_schema.yaml`), blind/camera-ready metadata (`manuscript_metadata.yaml`), and style-audit rules (`style_audit_rules.yaml`).
+- `protocol/` stores the spun-out handoff specification (`handoff.md`) and PRISMA-P OSF preregistration draft (`osf_preregistration_prisma_p.md`).
+- `docs/` stores `data_provenance_log.md` (retrieval dates, versions, ISO3 harmonization, and lag rules).
+- `prompts/` stores ready-to-use Deep Research, DB search, screening/coding, drafting, Reviewer-2, and submission prompts.
+- `notebooks/` holds the 5 Google Colab notebooks listed above.
+- `literature/` stores `coding_sheet_template.csv`, screening records, and extracted effect sizes while excluding copyrighted PDFs from Git.
+- `data/` separates raw downloads (`data/raw/`) from processed analytic tables (`data/processed/`), ignored in Git and shared via Google Drive / release snapshots.
+- `src/` contains numbered reproducible pipeline scripts (`01_build_macro_master.py`, `02_meta_analysis.R`, `03_oecd_panel.R`).
+- `scripts/` contains stdlib-only governance gates (`audit_manuscript.py`, `apply_metadata.py`, `validate_coding_sheet.py`, `verify_bib_dois.py`).
+- `tests/` holds unit and integrity tests covering repository layout, notebooks, schemas, and audit gates.
 - `audited_outputs/` stores final 300 DPI figures and summary CSV tables read by `manuscript/` Quarto builds.
 
 ## Public Open Data Sources
@@ -36,11 +55,13 @@ This repository provides a reproducible research pipeline investigating the **e-
 - **World Bank Worldwide Governance Indicators (WGI)** (1996–2025, 200+ economies): `https://www.worldbank.org/en/publication/worldwide-governance-indicators` / `https://data360.worldbank.org/en/dataset/WB_WGI`
 - **OECD Survey on Drivers of Trust in Public Institutions** (2021, 2023, 2025 waves): `https://www.oecd.org/en/data/datasets/oecd-trust-survey-data.html`
 
-## Setup and Run Steps
+## Setup and Verification Gates
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-export OPENALEX_API_KEY="your_token"
+export OPENALEX_API_KEY="your_token"  # Or set in Colab Secrets
 python3 -m unittest discover -s tests -v
+python3 scripts/validate_coding_sheet.py --input literature/coding_sheet_template.csv
+python3 scripts/audit_manuscript.py --manuscript manuscript/manuscript.qmd --mode blind --journal giq
 ```

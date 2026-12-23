@@ -1,0 +1,21 @@
+modes:
+  blind:
+    author_name: "Author Name (Anonymized for Peer Review)"
+    affiliation: "Affiliation Anonymized"
+    orcid: ""
+    email: ""
+    repository_url: "Anonymized for peer review"
+    acknowledgments: "Anonymized for peer review."
+  camera_ready:
+    author_name: "Koichi Yamane"
+    affiliation: "Independent Researcher, Japan"
+    orcid: "0009-0007-8227-5727"
+    email: ""
+    repository_url: "https://github.com/netch-git/digital-government-citizen-trust"
+    acknowledgments: "No external funding was received for this study."
+
+pii_patterns:
+  - "Yamane"
+  - "Koichi"
+  - "0009-0007-8227-5727"
+  - "netch-git"

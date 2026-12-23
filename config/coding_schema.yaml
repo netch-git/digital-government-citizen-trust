@@ -1,0 +1,117 @@
+schema_version: "1.0"
+description: "Primary study coding schema for cross-level meta-regression on digital government and citizen trust"
+
+unique_key: "effect_id"
+
+required_columns:
+  - "study_id"
+  - "effect_id"
+  - "authors_year"
+  - "doi"
+  - "pub_year"
+  - "pub_type"
+  - "country_name"
+  - "country_iso3"
+  - "data_year"
+  - "data_year_source"
+  - "sample_n"
+  - "effect_metric"
+  - "r_zero_order"
+  - "beta_std"
+  - "test_stat"
+  - "predictor_type"
+  - "channel_type"
+  - "gov_level"
+  - "trust_type"
+  - "design_type"
+  - "coder_id"
+  - "extraction_notes"
+
+columns:
+  study_id:
+    type: "string"
+    required: true
+    pattern: "^S[0-9]{3,}$"
+  effect_id:
+    type: "string"
+    required: true
+    pattern: "^S[0-9]{3,}_E[0-9]{2,}$"
+  authors_year:
+    type: "string"
+    required: true
+  doi:
+    type: "string"
+    required: false
+    pattern: "^10\\.[0-9]{4,9}/[-._;()/:A-Za-z0-9]+$"
+  pub_year:
+    type: "integer"
+    required: true
+    min: 2003
+    max: 2026
+  pub_type:
+    type: "enum"
+    required: true
+    allowed: ["peer_reviewed", "conference", "working_paper", "dissertation", "report"]
+  country_name:
+    type: "string"
+    required: true
+  country_iso3:
+    type: "string"
+    required: true
+    pattern: "^[A-Z]{3}$"
+  data_year:
+    type: "integer"
+    required: true
+    min: 1996
+    max: 2026
+  data_year_source:
+    type: "enum"
+    required: true
+    allowed: ["reported", "imputed_pub_minus_2"]
+  sample_n:
+    type: "integer"
+    required: true
+    min: 4
+  effect_metric:
+    type: "enum"
+    required: true
+    allowed: ["r", "beta", "t", "F", "chi2"]
+  r_zero_order:
+    type: "float"
+    required: false
+    min_exclusive: -1.0
+    max_exclusive: 1.0
+  beta_std:
+    type: "float"
+    required: false
+    min_exclusive: -1.5
+    max_exclusive: 1.5
+  test_stat:
+    type: "float"
+    required: false
+  predictor_type:
+    type: "enum"
+    required: true
+    allowed: ["use_frequency", "service_quality", "transparency", "e_participation", "composite"]
+  channel_type:
+    type: "enum"
+    required: true
+    allowed: ["web_portal", "social_media_eparticipation", "mixed_general"]
+  gov_level:
+    type: "enum"
+    required: true
+    allowed: ["central", "local", "agency_specific", "mixed"]
+  trust_type:
+    type: "enum"
+    required: true
+    allowed: ["institutional_trust", "technical_trust_comparison"]
+  design_type:
+    type: "enum"
+    required: true
+    allowed: ["cross_sectional", "longitudinal_panel", "experimental_quasi", "iv_causal"]
+  coder_id:
+    type: "string"
+    required: true
+  extraction_notes:
+    type: "string"
+    required: false

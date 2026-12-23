@@ -1,0 +1,56 @@
+abstract_word_limits:
+  giq: 250
+  pmr: 200
+  itp: 250
+  default: 250
+
+max_copula_sentence_ratio: 0.45
+
+forbidden_placeholders:
+  - "TODO"
+  - "TBD"
+  - "XXX"
+  - "FIXME"
+  - "[INSERT"
+
+ai_cliche_phrases:
+  - "delve into"
+  - "delves into"
+  - "tapestry of"
+  - "rich tapestry"
+  - "nuanced landscape"
+  - "ever-evolving landscape"
+  - "rapidly evolving landscape"
+  - "testament to"
+  - "pivotal role"
+  - "paramount importance"
+  - "shed light on"
+  - "sheds light on"
+  - "underscores the importance"
+  - "it is worth noting that"
+  - "it is important to note that"
+  - "in today's digital age"
+  - "in the realm of"
+  - "multifaceted nature"
+  - "holistic approach"
+  - "paradigm shift"
+  - "foster a deeper understanding"
+  - "crucial role in shaping"
+  - "serves as a beacon"
+  - "unlock the potential"
+  - "navigate the complexities"
+  - "intricate interplay"
+
+exaggeration_words:
+  - "groundbreaking"
+  - "revolutionary"
+  - "unprecedented"
+  - "game-changing"
+  - "transformative breakthrough"
+  - "undeniable proof"
+  - "indisputable proof"
+  - "proves definitively"
+  - "miraculous"
+  - "paradigm-shattering"
+  - "astonishingly"
+  - "dramatically proves"
