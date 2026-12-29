@@ -37,12 +37,12 @@ import yaml
 
 WB_API_BASE = "https://api.worldbank.org/v2"
 WGI_INDICATORS = {
-    "GE.EST": "wgi_ge",
-    "CC.EST": "wgi_cc",
-    "VA.EST": "wgi_va",
-    "RL.EST": "wgi_rl",
-    "RQ.EST": "wgi_rq",
-    "PV.EST": "wgi_pv",
+    "GOV_WGI_GE.EST": "wgi_ge",
+    "GOV_WGI_CC.EST": "wgi_cc",
+    "GOV_WGI_VA.EST": "wgi_va",
+    "GOV_WGI_RL.EST": "wgi_rl",
+    "GOV_WGI_RQ.EST": "wgi_rq",
+    "GOV_WGI_PV.EST": "wgi_pv",
 }
 WDI_GDP_INDICATOR = "NY.GDP.PCAP.PP.KD"
 PILOT_COUNTRIES = ["USA", "JPN", "KOR", "DEU", "GBR", "FRA", "CHN", "BRA", "IND", "EST"]
