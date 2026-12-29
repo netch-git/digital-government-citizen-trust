@@ -2,6 +2,9 @@
 
 This repository is structured so you can execute **all heavy literature investigation, screening, statistical estimation, and rendering** hands-on using **Deep Research** and **Google Colab** (Python/GPU + R), reserving Antigravity only for targeted final audits or structural edits.
 
+> **Recommended (Single-Run All-in-One)**: To run Phases 2, 3, 5, 6, and 8 in a **single Python 3 Colab runtime** (`Runtime -> Run all`, no Python↔R runtime switching needed), open [`notebooks/00_all_in_one_pipeline.ipynb`](../notebooks/00_all_in_one_pipeline.ipynb):  
+> [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/netch-git/digital-government-citizen-trust/blob/main/notebooks/00_all_in_one_pipeline.ipynb)
+
 ---
 
 ## 1. End-to-End Execution Order & Tool Allocation

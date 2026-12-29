@@ -20,6 +20,7 @@ import verify_bib_dois  # noqa: E402
 
 
 EXPECTED_NOTEBOOKS = [
+    "00_all_in_one_pipeline.ipynb",
     "01_macro_open_data_pipeline.ipynb",
     "02_literature_search_and_screening.ipynb",
     "03_meta_analysis_3level_r.ipynb",
@@ -95,12 +96,14 @@ class TestPipelineAndAuditGates(unittest.TestCase):
                             src = "".join(cell["source"])
                             ast.parse(_strip_colab_magics(src), filename=f"{name}#cell{idx}")
 
-        # Notebook 02 must use filter=/select= and NOT top-level search= on OpenAlex
-        nb02_text = (REPO_ROOT / "notebooks/02_literature_search_and_screening.ipynb").read_text(encoding="utf-8")
-        self.assertIn("'filter': FILTER_STR", nb02_text)
-        self.assertIn("'select': SELECT_FIELDS", nb02_text)
-        self.assertNotIn("'search':", nb02_text)
-        self.assertNotIn("?search=", nb02_text)
+        # OpenAlex notebooks must use filter=/select= and NOT top-level search=
+        for oa_nb in ("00_all_in_one_pipeline.ipynb", "02_literature_search_and_screening.ipynb"):
+            nb_text = (REPO_ROOT / "notebooks" / oa_nb).read_text(encoding="utf-8")
+            self.assertIn("FILTER_STR", nb_text)
+            self.assertIn("SELECT_FIELDS", nb_text)
+            self.assertNotIn("'search':", nb_text)
+            self.assertNotIn('"search":', nb_text)
+            self.assertNotIn("?search=", nb_text)
 
     def test_audit_manuscript_passes_template_and_flags_violations(self) -> None:
         rules = REPO_ROOT / "config/style_audit_rules.yaml"
