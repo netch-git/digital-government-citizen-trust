@@ -7,9 +7,9 @@
 ## Administrative Information
 
 1. **Title**: *When Does Digital Government Build Citizen Trust? A Cross-Level Meta-Regression and Panel Analysis of Institutional Governance and Digital Maturity*
-2. **Registration Status**: Pre-analysis draft (to be frozen prior to full extraction)
+2. **Registration Status**: Registered & Frozen on OSF Registries (`https://osf.io/b8twn`, Open-Ended Registration, CC0 1.0 Universal; registered `2026-12-29T21:42Z` / `2026-12-30 06:42 JST`, under embargo for double-blind peer review; Track 1 full-text extraction & meta-regression locked prior to coding)
 3. **Target Journals**: *Government Information Quarterly* (GIQ), *Public Management Review* (PMR), *Information Technology & People* (ITP)
-4. **Authors / Contact**: *(Keep anonymized during blind review; link full metadata via OSF Embargo or View-Only Link)*
+4. **Authors / Contact**: *(Keep anonymized during blind review; attach OSF anonymized View-Only Link in manuscript)*
 5. **Funding / Conflicts of Interest**: None declared.
 6. **Protocol Guidelines**: PRISMA-P 2015 for protocol; PRISMA 2020 for reporting.
 

@@ -9,7 +9,7 @@ Update the retrieval date and file checksums every time you execute `notebooks/0
 ## 1. Snapshot Metadata
 
 - **Project Slug**: `2026_digital_government_citizen_trust`
-- **Frozen Snapshot Date**: *(record ISO-8601 date YYYY-MM-DD upon full run)*
+- **Frozen Snapshot Date**: `2026-12-29` (`2026-12-29T21:06:23Z`; OSF Registration: `https://osf.io/b8twn`)
 - **Pipeline Script**: `src/01_build_macro_master.py`
 - **Random Seed**: `42` (configured in `config/search_config.yaml`)
 - **Primary Merge Key**: `iso3_country_code` (ISO 3166-1 alpha-3) × `year`
@@ -20,10 +20,10 @@ Update the retrieval date and file checksums every time you execute `notebooks/0
 
 | Dataset | Provider | Official Endpoint / URL | Version / Coverage | Variables Retained | Retrieval Date | Local Raw Path (gitignored) | SHA-256 / Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **UN E-Government Survey / Knowledgebase (EKAP)** | UN DESA | https://ekap.desa.un.org/ | Biennial editions 2003–2026 (193 UN Member States; legacy `publicadministration.un.org/egovkb/` deprecated) | `EGDI`, `OSI`, `TII`, `HCI`, `EPI`, `LOSI` | *(fill on run)* | `data/raw/un_ekap/` | *(fill on run)* |
-| **Worldwide Governance Indicators (WGI)** | World Bank / Data360 | https://data360.worldbank.org/en/dataset/WB_WGI (API v2 `source=3`) | 1996–2025 re-estimated edition (200+ economies) | `GE.EST`, `CC.EST`, `VA.EST`, `RL.EST`, `RQ.EST`, `PV.EST` | *(fill on run)* | `data/raw/wgi/` | *(fill on run)* |
-| **World Development Indicators (WDI)** | World Bank | https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.KD | Annual series (PPP constant 2021 international USD) | `NY.GDP.PCAP.PP.KD` (`gdp_pc_ppp`, `log_gdp_pc`) | *(fill on run)* | `data/raw/wdi/` | *(fill on run)* |
-| **OECD Survey on Drivers of Trust in Public Institutions** | OECD | https://www.oecd.org/en/data/datasets/oecd-trust-survey-data.html | Waves 2021, 2023 (published 2024), 2025 (published June 2026) | `trust_national_gov`, `trust_local_gov`, `trust_civil_service`, `service_satisfaction`, `responsiveness`, `fairness`, `political_voice` | *(fill on run)* | `data/raw/oecd_trust/` | *(fill on run)* |
+| **UN E-Government Survey / Knowledgebase (EKAP)** | UN DESA | https://ekap.desa.un.org/ (`api/export/csv?year=...`) | Biennial editions 2003–2026 (194 economies; 4,633 annual-grid obs; legacy `publicadministration.un.org/egovkb/` deprecated) | `EGDI`, `OSI`, `TII`, `HCI`, `EPI` | `2026-12-29` | `data/raw/un_ekap/un_ekap_egdi_2003_2026.csv` | `68f77d35aa237960...` (2,510 raw rows; unquoted comma in `VEN` repaired) |
+| **Worldwide Governance Indicators (WGI)** | World Bank / Data360 | https://data360.worldbank.org/en/dataset/WB_WGI (API v2 `source=3`) | 1996–2025 revision (`2026-09-25`; 205–207 economies; 5,373–5,508 obs) | `GOV_WGI_GE.EST`, `GOV_WGI_CC.EST`, `GOV_WGI_VA.EST`, `GOV_WGI_RL.EST`, `GOV_WGI_RQ.EST`, `GOV_WGI_PV.EST` | `2026-12-29` | *(World Bank API v2 direct)* | `world_bank_api_v2` |
+| **World Development Indicators (WDI)** | World Bank | https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.KD | 1996–2025 annual series (PPP constant 2021 international USD; 202 economies; 5,958 obs) | `NY.GDP.PCAP.PP.KD` (`gdp_pc_ppp`, `log_gdp_pc`) | `2026-12-29` | *(World Bank API v2 direct)* | `world_bank_api_v2` |
+| **OECD Survey on Drivers of Trust in Public Institutions** | OECD | https://www.oecd.org/en/data/datasets/oecd-trust-survey-data.html (SDMX `OECD.GOV.GIP`: `DF_GOV_TDG_2025`, `DF_GOV_SPS_2025`, `DF_GOV_TDG_SPS_GPC_2023`) | Waves 2021 & 2023 (32 countries; 50–52 country-wave obs) | `trust_national_gov`, `trust_local_gov`, `trust_civil_service`, `service_satisfaction`, `responsiveness`, `fairness`, `political_voice` | `2026-12-29` | `data/raw/oecd_trust/oecd_trust_survey_sdmx_2021_2023.csv` | `682e54841f97f6db...` (2025 wave not yet exposed in SDMX API) |
 
 ---
 
