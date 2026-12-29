@@ -16,9 +16,9 @@ This repository provides a reproducible research pipeline investigating the **e-
 
 ## Target Journals
 
-- **Government Information Quarterly** (Elsevier, SSCI Q1) — Hybrid (Subscription APC free / Gold OA est. USD 4,360–5,770)
-- **Public Management Review** (Taylor & Francis, SSCI Q1) — Hybrid (Subscription APC free / Gold OA est. USD 2,950)
-- **Information Technology & People** (Emerald, SSCI Q1) — Hybrid (Subscription & Green OA free / Gold OA est. GBP 2,510)
+- **Government Information Quarterly** (Elsevier, SSCI Q1) — Hybrid (Subscription APC free / Gold OA USD 5,770 per 2026 Elsevier list)
+- **Public Management Review** (Taylor & Francis, SSCI Q1) — Hybrid (Subscription APC free / Open Select Gold OA per APC Finder)
+- **Information Technology & People** (Emerald, SSCI Q1) — Hybrid (Subscription & Green OA free / Gold OA per Emerald APC list)
 
 ## Open in Google Colab (Hands-On Hybrid Execution)
 

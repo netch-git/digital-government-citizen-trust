@@ -1,8 +1,21 @@
 abstract_word_limits:
   giq: 250
-  pmr: 200
-  itp: 250
+  pmr: 150  # Verified 2026 official Taylor & Francis About page (English required; + optional 150-word 2nd language)
+  itp: 250  # Emerald standard structured abstract (4 required + up to 3 optional headings)
   default: 250
+
+manuscript_word_limits:
+  giq: 0      # No explicit hard cap verified (confirm on ScienceDirect GFA)
+  pmr: 8000   # Secondary estimate (confirm inclusions on T&F IFA)
+  itp: 10000  # Official verified (each figure/table counts as 280 words!)
+
+keywords_limits:
+  giq_max: 7
+  pmr_max: 5
+  itp_max: 6
+
+highlights_max_chars:
+  giq: 85  # Common Elsevier standard (confirm on GIQ GFA before final upload)
 
 max_copula_sentence_ratio: 0.45
 
