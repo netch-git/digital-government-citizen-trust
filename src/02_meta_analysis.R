@@ -130,14 +130,79 @@ peterson_brown_r <- function(beta) {
   ifelse(is.na(beta), NA_real_, pmax(pmin(beta + 0.05 * ifelse(beta >= 0, 1, 0), 0.99), -0.99))
 }
 
+t_to_r <- function(t_val, n, beta_hint = NA_real_) {
+  # Exact t-statistic to r conversion: r = sign * sqrt(t^2 / (t^2 + N - 2))
+  sgn <- ifelse(!is.na(beta_hint) & beta_hint < 0, -1, ifelse(t_val < 0, -1, 1))
+  ifelse(is.na(t_val) | is.na(n) | n <= 2, NA_real_, sgn * sqrt((t_val^2) / (t_val^2 + (n - 2))))
+}
+
 extract_cr2_row <- function(model, cluster_vec, label) {
-  ct <- clubSandwich::coef_test(model, vcov = "CR2", cluster = cluster_vec)
+  ct <- tryCatch(
+    clubSandwich::coef_test(model, vcov = "CR2", cluster = cluster_vec),
+    error = function(e) NULL
+  )
+  if (is.null(ct)) {
+    df_out <- data.frame(
+      model = label,
+      term = rownames(model$b),
+      beta = as.numeric(model$b),
+      SE = as.numeric(model$se),
+      df = NA_real_,
+      ci_lb = as.numeric(model$ci.lb),
+      ci_ub = as.numeric(model$ci.ub),
+      p_Satt = as.numeric(model$pval),
+      stringsAsFactors = FALSE
+    )
+    return(df_out)
+  }
   df_out <- as.data.frame(ct)
   df_out$term <- rownames(df_out)
   df_out$model <- label
   df_out$ci_lb <- df_out$beta - qt(0.975, df = pmax(df_out$df, 1)) * df_out$SE
   df_out$ci_ub <- df_out$beta + qt(0.975, df = pmax(df_out$df, 1)) * df_out$SE
   df_out %>% select(model, term, beta, SE, df, ci_lb, ci_ub, p_Satt)
+}
+
+fit_summary_row <- function(df_sub, label) {
+  if (nrow(df_sub) < 4 || length(unique(df_sub$study_id)) < 2) {
+    return(NULL)
+  }
+  m <- tryCatch(
+    metafor::rma.mv(yi, vi, random = ~ 1 | study_id / effect_id, data = df_sub, method = "REML", test = "t"),
+    error = function(e) NULL
+  )
+  if (is.null(m)) return(NULL)
+  i2_tbl <- tryCatch(calc_i2_cheung(m), error = function(e) data.frame(
+    I2_level2_within = NA_real_, I2_level3_between = NA_real_, I2_total = NA_real_,
+    tau2_between = m$sigma2[1], tau2_within = m$sigma2[2]
+  ))
+  cr2 <- extract_cr2_row(m, df_sub$study_id, label)
+  pred_int <- predict(m, transf = transf.ztor)
+  list(
+    model_obj = m,
+    row = data.frame(
+      model = label,
+      k_studies = length(unique(df_sub$study_id)),
+      m_effects = nrow(df_sub),
+      pooled_z = as.numeric(m$b),
+      pooled_r = as.numeric(transf.ztor(m$b)),
+      cr2_se_z = cr2$SE[1],
+      cr2_df = cr2$df[1],
+      cr2_p = cr2$p_Satt[1],
+      ci_lb_r = as.numeric(transf.ztor(cr2$ci_lb[1])),
+      ci_ub_r = as.numeric(transf.ztor(cr2$ci_ub[1])),
+      pi_lb_r = as.numeric(pred_int$pi.lb),
+      pi_ub_r = as.numeric(pred_int$pi.ub),
+      Q_stat = as.numeric(m$QE),
+      Q_p = as.numeric(m$QEp),
+      I2_level2_within = i2_tbl$I2_level2_within,
+      I2_level3_between = i2_tbl$I2_level3_between,
+      I2_total = i2_tbl$I2_total,
+      tau2_between = i2_tbl$tau2_between,
+      tau2_within = i2_tbl$tau2_within,
+      stringsAsFactors = FALSE
+    )
+  )
 }
 
 main <- function() {
@@ -153,10 +218,12 @@ main <- function() {
   if (opts$dry_run) {
     message("[WARN] Running --dry-run-synthetic mode. Outputs are NOT empirical findings!")
     dat <- make_synthetic_data(seed)
+    dat$test_stat <- NA_real_
   } else {
     studies <- read_csv(opts$studies, show_col_types = FALSE)
     macro <- read_csv(opts$macro, show_col_types = FALSE)
     lag_fallback <- as.integer(cfg$macro_open_data$fallback_year_lag)
+    if (!"test_stat" %in% names(studies)) studies$test_stat <- NA_real_
     studies <- studies %>%
       mutate(
         data_year = ifelse(is.na(data_year), pub_year - lag_fallback, data_year),
@@ -166,56 +233,78 @@ main <- function() {
       left_join(macro, by = c("country_iso3" = "iso3_country_code", "data_year" = "year"))
   }
 
-  # Primary pool: institutional trust + zero-order r
-  prim <- dat %>%
-    filter(trust_type == "institutional_trust", !is.na(r_zero_order), sample_n >= 4) %>%
+  # Build three transparent effect-size tracks (OSF preregistered)
+  base_inst <- dat %>%
+    filter(trust_type == "institutional_trust", sample_n >= 4) %>%
+    mutate(
+      r_from_t = t_to_r(test_stat, sample_n, beta_std),
+      r_primary_rt = ifelse(!is.na(r_zero_order), r_zero_order, r_from_t),
+      r_full_pb = ifelse(!is.na(r_primary_rt), r_primary_rt, peterson_brown_r(beta_std))
+    )
+
+  pool_r_only <- base_inst %>%
+    filter(!is.na(r_zero_order)) %>%
     mutate(r_clamped = pmax(pmin(r_zero_order, 0.999), -0.999))
-  prim <- metafor::escalc(measure = "ZCOR", ri = r_clamped, ni = sample_n, data = prim)
-  prim$sei <- sqrt(prim$vi)
+  if (nrow(pool_r_only) > 0) {
+    pool_r_only <- metafor::escalc(measure = "ZCOR", ri = r_clamped, ni = sample_n, data = pool_r_only)
+    pool_r_only$sei <- sqrt(pool_r_only$vi)
+  }
 
-  # 1. Three-level random-effects model (REML + CR2 RVE)
-  m_base <- metafor::rma.mv(
-    yi, vi,
-    random = ~ 1 | study_id / effect_id,
-    data = prim,
-    method = "REML",
-    test = "t"
-  )
-  i2_tbl <- calc_i2_cheung(m_base)
-  cr2_base <- extract_cr2_row(m_base, prim$study_id, "primary_3level_r")
-  pred_int <- predict(m_base, transf = transf.ztor)
+  pool_rt <- base_inst %>%
+    filter(!is.na(r_primary_rt)) %>%
+    mutate(r_clamped = pmax(pmin(r_primary_rt, 0.999), -0.999))
+  if (nrow(pool_rt) > 0) {
+    pool_rt <- metafor::escalc(measure = "ZCOR", ri = r_clamped, ni = sample_n, data = pool_rt)
+    pool_rt$sei <- sqrt(pool_rt$vi)
+  }
 
-  table1 <- data.frame(
-    model = "Primary 3-Level REML (Zero-Order r)",
-    k_studies = length(unique(prim$study_id)),
-    m_effects = nrow(prim),
-    pooled_z = as.numeric(m_base$b),
-    pooled_r = as.numeric(transf.ztor(m_base$b)),
-    cr2_se_z = cr2_base$SE[1],
-    cr2_df = cr2_base$df[1],
-    cr2_p = cr2_base$p_Satt[1],
-    ci_lb_r = as.numeric(transf.ztor(cr2_base$ci_lb[1])),
-    ci_ub_r = as.numeric(transf.ztor(cr2_base$ci_ub[1])),
-    pi_lb_r = as.numeric(pred_int$pi.lb),
-    pi_ub_r = as.numeric(pred_int$pi.ub),
-    Q_stat = as.numeric(m_base$QE),
-    Q_p = as.numeric(m_base$QEp),
-    I2_level2_within = i2_tbl$I2_level2_within,
-    I2_level3_between = i2_tbl$I2_level3_between,
-    I2_total = i2_tbl$I2_total,
-    tau2_between = i2_tbl$tau2_between,
-    tau2_within = i2_tbl$tau2_within
-  )
+  pool_full <- base_inst %>%
+    filter(!is.na(r_full_pb)) %>%
+    mutate(r_clamped = pmax(pmin(r_full_pb, 0.999), -0.999))
+  if (nrow(pool_full) > 0) {
+    pool_full <- metafor::escalc(measure = "ZCOR", ri = r_clamped, ni = sample_n, data = pool_full)
+    pool_full$sei <- sqrt(pool_full$vi)
+  }
+
+  # 1. Three-level random-effects models across all three tracks (REML + CR2 RVE)
+  res_r_only <- fit_summary_row(pool_r_only, "Track 1a: Zero-Order r Only (3-Level REML)")
+  res_rt <- fit_summary_row(pool_rt, "Track 1b: Zero-Order r + Exact t->r (3-Level REML)")
+  res_full <- fit_summary_row(pool_full, "Track 1c: Full Pool r + t->r + Peterson-Brown beta (3-Level REML)")
+
+  t1_rows <- list()
+  if (!is.null(res_r_only)) t1_rows[[length(t1_rows) + 1]] <- res_r_only$row
+  if (!is.null(res_rt)) t1_rows[[length(t1_rows) + 1]] <- res_rt$row
+  if (!is.null(res_full)) t1_rows[[length(t1_rows) + 1]] <- res_full$row
+  table1 <- bind_rows(t1_rows)
   write_csv(table1, file.path(opts$tables, paste0(tag, "table1_meta_overall_summary.csv")))
 
-  # 2. Subgroup moderator models (H1, H4, design, pub_type, trust_type comparison)
+  # Select primary pool for subgroup/meta-regression/bias/plots:
+  # Prefer strict r if >= 15 effects, else r + exact t->r if >= 10 effects, else full Peterson-Brown pool
+  if (nrow(pool_r_only) >= 15 && !is.null(res_r_only)) {
+    prim <- pool_r_only
+    m_base <- res_r_only$model_obj
+    message(sprintf("[INFO] Using Track 1a (Zero-Order r only: m=%d, k=%d) for moderator/bias models.", nrow(prim), length(unique(prim$study_id))))
+  } else if (nrow(pool_rt) >= 10 && !is.null(res_rt)) {
+    prim <- pool_rt
+    m_base <- res_rt$model_obj
+    message(sprintf("[INFO] Using Track 1b (r + exact t->r: m=%d, k=%d) for moderator/bias models.", nrow(prim), length(unique(prim$study_id))))
+  } else {
+    prim <- pool_full
+    m_base <- res_full$model_obj
+    message(sprintf("[INFO] Using Track 1c (Full r + t->r + Peterson-Brown beta: m=%d, k=%d) for moderator/bias models.", nrow(prim), length(unique(prim$study_id))))
+  }
+
+  # 2. Subgroup moderator models (H1, H4, design, pub_type)
   subgroup_results <- list()
   for (mod_var in c("gov_level", "channel_type", "predictor_type", "design_type", "pub_type")) {
-    sub_df <- if (mod_var == "trust_type") dat else prim
-    sub_df <- sub_df %>% filter(!is.na(.data[[mod_var]]))
+    sub_df <- prim %>% filter(!is.na(.data[[mod_var]]))
     if (length(unique(sub_df[[mod_var]])) < 2) next
     fml <- as.formula(paste0("~ 0 + factor(", mod_var, ")"))
-    m_sub <- metafor::rma.mv(yi, vi, mods = fml, random = ~ 1 | study_id / effect_id, data = sub_df, method = "REML", test = "t")
+    m_sub <- tryCatch(
+      metafor::rma.mv(yi, vi, mods = fml, random = ~ 1 | study_id / effect_id, data = sub_df, method = "REML", test = "t"),
+      error = function(e) NULL
+    )
+    if (is.null(m_sub)) next
     cr2_sub <- extract_cr2_row(m_sub, sub_df$study_id, mod_var)
     cr2_sub$r_equiv <- transf.ztor(cr2_sub$beta)
     cr2_sub$r_ci_lb <- transf.ztor(cr2_sub$ci_lb)
