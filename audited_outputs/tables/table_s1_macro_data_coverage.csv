@@ -1,0 +1,17 @@
+dataset,variable,n_obs,n_countries,year_min,year_max,source_status
+macro_country_year_master,wgi_ge,5373,205,1996.0,2025.0,world_bank_api_v2
+macro_country_year_master,wgi_cc,5408,207,1996.0,2025.0,world_bank_api_v2
+macro_country_year_master,wgi_va,5488,207,1996.0,2025.0,world_bank_api_v2
+macro_country_year_master,wgi_composite,5508,207,1996.0,2025.0,world_bank_api_v2
+macro_country_year_master,log_gdp_pc,5958,202,1996.0,2025.0,world_bank_api_v2
+macro_country_year_master,egdi,4633,194,2003.0,2026.0,local_files:1
+macro_country_year_master,osi,4633,194,2003.0,2026.0,local_files:1
+macro_country_year_master,tii,4633,194,2003.0,2026.0,local_files:1
+macro_country_year_master,hci,4633,194,2003.0,2026.0,local_files:1
+macro_country_year_master,epi,4633,194,2003.0,2026.0,local_files:1
+macro_country_year_master,losi,0,0,,,local_files:1
+oecd_panel_master,trust_national_gov,50,32,2021.0,2023.0,local_files:1
+oecd_panel_master,trust_local_gov,51,32,2021.0,2023.0,local_files:1
+oecd_panel_master,trust_civil_service,52,32,2021.0,2023.0,local_files:1
+oecd_panel_master,egdi_lag1,52,32,2021.0,2023.0,local_files:1
+oecd_panel_master,wgi_ge_lag1,52,32,2021.0,2023.0,local_files:1
