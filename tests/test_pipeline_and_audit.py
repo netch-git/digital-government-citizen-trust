@@ -17,6 +17,7 @@ import apply_metadata  # noqa: E402
 import audit_manuscript  # noqa: E402
 import validate_coding_sheet  # noqa: E402
 import verify_bib_dois  # noqa: E402
+import verify_manuscript_numbers  # noqa: E402
 
 
 EXPECTED_NOTEBOOKS = [
@@ -61,6 +62,10 @@ class TestPipelineAndAuditGates(unittest.TestCase):
             "src/02_meta_analysis.R",
             "src/03_oecd_panel.R",
             "src/04_global_open_panel.R",
+            "scripts/verify_manuscript_numbers.py",
+            "manuscript/highlights_giq.md",
+            "manuscript/cover_letter_giq.md",
+            "docs/osf_registration_guide.md",
         ]
         for rel in files:
             p = REPO_ROOT / rel
@@ -118,15 +123,17 @@ class TestPipelineAndAuditGates(unittest.TestCase):
             meta,
             mode="blind",
             journal="giq",
+            check_outputs=True,
+            bib_path=REPO_ROOT / "manuscript/references.bib",
         )
-        self.assertEqual(issues, [], f"Unexpected issues on template: {issues}")
+        self.assertEqual(issues, [], f"Unexpected issues on manuscript: {issues}")
 
         with tempfile.TemporaryDirectory() as td:
             bad = Path(td) / "bad.qmd"
             long_abs = " ".join(["trust"] * 220)
             bad.write_text(
                 f"""---
-title: "Draft"
+title: "Digital Trust: A Two-Part Title"
 author:
   - name: "Koichi Yamane"
 abstract: |
@@ -135,17 +142,36 @@ abstract: |
 
 # Intro
 
-This groundbreaking paper will delve into the nuanced landscape. TBD.
+Moreover, we argue this groundbreaking paper will delve into the nuanced landscape [@Nonexistent_2099]. It offers valuable insights and practical implications. TBD.
 """,
                 encoding="utf-8",
             )
-            bad_issues = audit_manuscript.audit_manuscript(bad, rules, meta, mode="blind", journal="pmr")
+            bad_issues = audit_manuscript.audit_manuscript(
+                bad,
+                rules,
+                meta,
+                mode="blind",
+                journal="pmr",
+                bib_path=REPO_ROOT / "manuscript/references.bib",
+            )
             tags = {i.split("]", 1)[0] for i in bad_issues}
             self.assertIn("[PLACEHOLDER", tags)
+            self.assertIn("[TITLE_STRUCTURE", tags)
             self.assertIn("[AI_CLICHE", tags)
+            self.assertIn("[FOCAL_AI_MARKER", tags)
+            self.assertIn("[CLICHE_IMPLICATION", tags)
+            self.assertIn("[AI_TELL", tags)
+            self.assertIn("[FIRST_PERSON_PLURAL", tags)
             self.assertIn("[EXAGGERATION", tags)
             self.assertIn("[ABSTRACT_LENGTH", tags)
             self.assertIn("[BLIND_PII", tags)
+            self.assertIn("[UNVERIFIED_CITATION", tags)
+
+    def test_verify_manuscript_numbers_and_highlights(self) -> None:
+        issues, stats = verify_manuscript_numbers.verify_all()
+        self.assertEqual(issues, [], f"Numeric/highlights mismatch: {issues}")
+        self.assertGreaterEqual(stats.get("table1", 0), 25)
+        self.assertEqual(stats.get("highlights_bullets", 0), 5)
 
     def test_apply_metadata_toggles_blind_and_camera_ready(self) -> None:
         meta = REPO_ROOT / "config/manuscript_metadata.yaml"

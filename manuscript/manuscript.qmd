@@ -1,14 +1,19 @@
 ---
-title: "When Does Digital Government Build Citizen Trust? A Cross-Level Meta-Regression and Panel Analysis of Institutional Governance and Digital Maturity"
-subtitle: "Preprint Draft"
+title: "Institutional Governance and Digital Maturity as Joint Determinants of Citizen Trust in Government"
 author:
   - name: "Author Name (Anonymized for Peer Review)"
-    affiliation: "Affiliation"
+    affiliation: "Affiliation Anonymized"
 date: "2026"
+keywords:
+  - "Digital government"
+  - "Citizen trust"
+  - "Institutional governance"
+  - "UN EGDI"
+  - "Worldwide Governance Indicators"
+  - "Panel regression"
 abstract: |
-  Replace this paragraph with the structured or unstructured abstract of the manuscript.
-  Keep the word count within the target journal limit and draw all reported figures from
-  audited outputs rather than manual transcription.
+  Empirical scholarship reports conflicting associations between digital government expansion and citizen trust in government, often labeled the e-government paradox. This study evaluates whether baseline institutional governance quality conditions the trust return to digital maturity across four harmonized, open-access datasets linking the United Nations E-Government Development Index (EGDI), World Bank Worldwide Governance Indicators (WGI), and World Development Indicators (WDI) to cross-national trust surveys. In the primary 20-year two-way fixed-effects panel covering 47 economies from 2006 to 2025 (887 country-year observations), lagged EGDI displays no statistically significant unconditional association with trust in government (-14.73, p = 0.224). Adding the interaction between lagged EGDI and WGI Government Effectiveness yields a positive, statistically significant coefficient (26.26, p = 0.005), consistent with institutional complementarity rather than digital substitution. The positive interaction holds across contemporaneous timing, two-year lags, linear interpolation, Voice and Accountability, the six-dimension WGI composite, a pre-pandemic restriction (2006-2019), and all 47 leave-one-country-out iterations (range 22.82 to 31.79). A global 2020 cross-section of 103 economies produces a nearly identical interaction estimate (28.03, p = 0.037). By contrast, European actual citizen usage yields positive but imprecise interactions (0.142 to 0.164), and a short two-wave panel of local government trust (2021-2023) exhibits a negative interaction (-295.30, p = 0.022). Because lead-one EGDI also interacts positively with governance (27.95, p = 0.002), the evidence supports slow-moving structural co-evolution rather than rapid short-term shocks.
+bibliography: references.bib
 format:
   docx:
     number-sections: true
@@ -20,25 +25,360 @@ format:
 
 # Introduction
 
-Provide background, research gap, and the primary research questions here.
+Public sector digitalization promises faster service delivery, broader procedural transparency, and lower administrative friction, yet cross-national surveys show stagnant or declining citizen trust in government across many digitally advanced democracies [@OECD_2024_Trust; @UN_DESA_2024]. Scholarly evidence exhibits a matching divergence. Early survey research linked citizen satisfaction with online public services to higher confidence in government [@Welch_2005; @Tolbert_2006; @Parent_2005], whereas subsequent empirical tests documented null, weak, or negative relationships between digital portals, informational openness, and political trust [@Morgeson_2010; @Grimmelikhuijsen_2013; @Grimmelikhuijsen_2020; @Li_2023]. Recent systematic reviews confirm that positive and null findings continue to coexist across regions, channels, and survey designs [@MacLean_2022; @Fifaliana_2026; @Nyadzi_2026; @Virnandes_2025].
+
+Three empirical limitations explain much of this inconsistency. First, most primary studies examine a single country at a single point in time, holding national institutional quality constant by design [@Welch_2005; @Kim_2012; @Song_2015; @Chen_2025]. Because governance effectiveness, rule of law, and control of corruption vary far more across states and decades than within a single city survey, single-context designs cannot directly identify whether digital portals complement capable institutions or substitute for weak ones. Second, macro-level supply indices such as the UN E-Government Development Index (EGDI) measure formal infrastructure and online availability rather than citizen uptake or interactive channel depth [@P_rez_Morote_2020; @Porumbescu_2016]. Third, short-horizon cross-sections confound structural institutional development with acute political cycles, economic downturns, or pandemic shocks [@Morgeson_2012; @Chen_2026].
+
+This study evaluates the conditional relationship between digital government and citizen trust using a four-layer, zero-paywall official open-data architecture. Rather than relying on fragmented single-country samples or paywalled bibliographic subsets, the analysis triangulates four distinct public datasets harmonized to ISO 3166-1 alpha-3 country-year keys:
+
+1. **Track 1 (Primary 20-year panel):** OECD How's Life? Future Well-Being indicators (2006-2025; 47 economies for trust in government, 887 country-year observations) linked to UN EGDI and World Bank WGI/WDI [@OECD_2024_HSL; @Kaufmann_2011; @UN_DESA_2024].
+2. **Track 2a (Multi-level institutional trust):** OECD Survey on Drivers of Trust in Public Institutions (2021 and 2023 waves; 32 economies) disaggregating trust in national government, local government, and the civil service alongside perceived responsiveness and service satisfaction [@OECD_2024_Trust].
+3. **Track 2b (Actual citizen usage and channel type):** Eurostat individual e-government activity records (`isoc_ciegi_ac`; 30 overlapping European economies, 2008-2025) contrasting one-way information access with two-way form submission.
+4. **Track 3 (Global external validity):** Wellcome Global Monitor national government trust shares distributed via Our World in Data (2020; 106 economies, 103 complete-case observations) extending coverage far beyond high-income OECD members.
+
+Three research questions organize the empirical inquiry:
+
+- **RQ1:** Does digital government maturity display a systematic average association with citizen trust in government once country-invariant heterogeneity and global time shocks are removed?
+- **RQ2:** Does objective institutional governance quality (WGI Government Effectiveness and alternative WGI dimensions) positively amplify (complementarity) or diminish (substitution) the trust return to digital maturity, and does digital maturity exhibit nonlinear threshold behavior?
+- **RQ3:** Do the conditional patterns estimated in the 20-year OECD panel generalize across actual citizen usage channels (one-way vs. two-way), multiple tiers of government (national, local, and civil service), and a global sample extending across low-, middle-, and high-income economies?
+
+Previewing the core results clarifies the contribution. In the 20-year OECD panel, lagged EGDI alone shows no statistically significant association with government trust (-14.73, SE = 11.94, p = 0.224). Once interacted with WGI Government Effectiveness, however, the conditional term becomes positive and statistically significant (26.26, SE = 8.96, p = 0.005), aligning closely with institutional complementarity. A global cross-section of 103 economies recovers an almost identical interaction magnitude (28.03, SE = 13.25, p = 0.037). Diagnostic checks still impose analytical discipline: the lead-one EGDI placebo interaction also attains significance (27.95, SE = 8.34, p = 0.002), pointing to slow-moving co-evolution between digital capacity and administrative quality rather than sharp annual treatment effects. In European actual-use data, interaction estimates point in the complementary direction (0.142 to 0.164) with borderline precision (p = 0.085 to 0.158), while the short two-wave OECD Trust Survey (2021-2023) yields a negative interaction for local government trust (-295.30, SE = 117.47, p = 0.022). Contrasting these four horizons explains why prior studies reach contradictory conclusions without forcing a single monolithic causal narrative.
+
+# Theoretical Framework and Hypotheses
+
+## The E-Government Paradox and Institutional Trust
+
+Institutional trust reflects citizen evaluations of whether government bodies possess competence, benevolence, and integrity to act in the public interest [@Mayer_1995; @Grimmelikhuijsen_2015]. Early optimistic models treated digital service delivery as a direct trust-building lever: streamlined portals reduce waiting times, signal administrative modernization, and limit discretionary rent-seeking by street-level bureaucrats [@West_2004; @Tolbert_2006; @Shim_2008; @Bertot_2010; @Nam_2018]. Under this public-value logic, broader digital capacity raises perceived efficiency and lowers corruption exposure, which subsequently elevates institutional trust [@Twizeyimana_2019; @Park_2011; @Bannister_2011].
+
+Yet trust does not follow service quality automatically [@Bouckaert_2003]. Research grounded in expectancy-disconfirmation theory demonstrates that citizen evaluations depend on the gap between prior expectations and perceived delivery performance [@Oliver_1980; @Van_Ryzin_2004; @Van_Ryzin_2006; @Van_Ryzin_2013; @James_2009; @Zhang_2021]. Digital modernization projects routinely raise citizen expectations faster than back-office execution improves [@Morgeson_2010; @Morgeson_2012]. Operational and informational transparency can also generate mixed reactions: revealing procedural effort builds support [@Buell_2021], whereas exposing unresolved bottlenecks, error rates, or petty corruption induces cynicism rather than confidence [@Bauhr_2013; @Cucciniello_2017; @Wang_2022]. Experimental work confirms that transparency often produces neutral or mildly negative trust shifts depending on national administrative culture and baseline skepticism [@Grimmelikhuijsen_2012; @Grimmelikhuijsen_2013; @Grimmelikhuijsen_2020]. Consistent with these competing forces, the baseline hypothesis expects a modest positive average effect only where digital government translates into credible institutional performance, alongside meaningful heterogeneity across government tiers [@Tolbert_2006; @Zhong_2026].
+
+- **H1 (Proximity and baseline effect):** Higher digital government maturity exhibits a weak or positive average association with citizen trust in government, with distinct sensitivity across proximate local/service agencies versus distant national institutions.
+
+## Competing Institutional Moderation Mechanisms
+
+The central theoretical tension concerns how national governance quality moderates the link between digital maturity and citizen trust. Two rival mechanisms generate opposite sign predictions for the interaction between digital maturity and institutional governance (`EGDI x WGI`).
+
+Under the **institutional complementarity hypothesis (H2a)**, digital tools act as force multipliers for existing administrative capability [@Bannister_2011; @Janssen_2018; @Teo_2008; @B_langer_2008; @Carter_2005]. Portals function reliably only when underlying registries remain interoperable, civil servants process requests promptly, privacy safeguards hold, and anti-corruption institutions sanction abuse [@Gupta_2025b; @Hooda_2022; @Rana_2015]. High-WGI governments convert online interfaces into consistent citizen experiences, reinforcing trust; low-WGI governments deploy portals over brittle back-office workflows, generating failed transactions, data skepticism, and negative expectancy disconfirmation [@Ariansyah_2026; @Hariyanto_2026].
+
+Under the **institutional substitution or catch-up hypothesis (H2b)**, digitalization produces its largest marginal trust gains in weaker governance environments [@Bertot_2010; @Shim_2008; @Park_2011]. When offline administration suffers from opacity, patronage, or informal payments, standardized online procedures curb arbitrary discretion and visibly signal reform commitment [@Nam_2018; @Chen_2026]. By contrast, citizens in high-WGI democracies already enjoy dependable offline public services, leaving limited headroom for incremental trust improvements from web portals.
+
+- **H2a (Complementarity):** Higher institutional governance quality (`WGI`) strengthens the positive association between digital government maturity (`EGDI`) and citizen trust (positive interaction term).
+- **H2b (Substitution):** Lower baseline institutional governance quality (`WGI`) yields larger marginal trust gains from digital government maturity (negative interaction term).
+
+## Nonlinear Digital Maturity and Channel Differentiation
+
+Expectancy-disconfirmation logic also implies potential nonlinearity across the digital maturity distribution [@Zhang_2021; @Oliver_1980]. Early-stage portals frequently offer static brochures, broken links, or partial workflows that impose learning costs while raising visibility of state limitations. Conversely, mature digital ecosystems integrate end-to-end authentication, interoperable databases, and proactive service nudges [@UN_DESA_2024; @MacLean_2022]. Whether the curve forms an inverted-U (diminishing returns and rising expectations at the top) or a convex threshold curve (gains materializing only beyond sufficient human capital and infrastructure) constitutes an empirical test directly addressed via quadratic specification.
+
+- **H3 (Nonlinear maturity):** The relationship between UN EGDI and citizen trust deviates from linearity, displaying either diminishing returns (concave quadratic term) or threshold complementarity (convex quadratic term).
+
+Finally, citizen experience differs substantially by communication channel [@Kim_2012; @Song_2015; @Porumbescu_2016; @Porumbescu_2016a; @Porumbescu_2017; @Chi_2024]. One-way informational websites deliver static content without altering procedural voice, whereas two-way transactional and participatory channels enable direct interaction, document submission, and observable administrative responsiveness [@Im_2012; @Gupta_2025a; @Sadiq_2026; @Nurlinah_2025; @Lin_2025; @Kodali_2026]. Evaluating European Eurostat micro-aggregated activity indicators separates formal supply (EGDI) from actual citizen uptake across one-way information retrieval versus two-way form submission.
+
+- **H4 (Channel differentiation):** Two-way interactive e-government usage exhibits a stronger positive relationship with citizen trust than one-way informational portal usage.
 
 # Data and Methods
 
-Describe literature retrieval, screening criteria, public macro data sources, and statistical modeling procedures.
-All configuration parameters are maintained in `config/`.
+## Transparent Post-Registration Design Amendment
+
+An initial preregistration specified a PRISMA 2020 three-level meta-regression linking primary empirical effect sizes to country-year macro indicators alongside OECD Trust Survey panel triangulation. During post-registration feasibility auditing prior to confirmatory modeling, the open-access-only bibliographic extraction pool exhibited severe geographic and temporal selection bias (absence of high-WGI OECD democracies, heavy clustering in 2025-2026 articles, duplicate dataset overlap across years, and sparse zero-order correlation reporting) stemming from lack of institutional access to subscription databases. Rather than analyzing a biased secondary sample, the primary empirical design shifted transparently to the four-layer official open-data architecture detailed below. All retrieval code, transformation rules, and estimation scripts rely exclusively on free public APIs and open-source software, enabling full end-to-end replication without proprietary subscriptions. An archived amendment document records exact timestamped dataset checksums and coverage diagnostics alongside the parent registration (details withheld from this blind copy).
+
+## Data Sources and Harmonization
+
+Every dataset was retrieved programmatically using standardized ISO 3166-1 alpha-3 country codes (`iso3_country_code`) and harmonized annual grids excluding regional aggregates (e.g., `WLD`, `OECD`, `EUU`). Table S1 summarizes exact variable coverage across all four tracks and the underlying macro panel.
+
+### Independent Variables and Macro Controls
+
+**UN E-Government Development Index (EGDI):** Official biennial waves from 2003 through 2026 (13 editions; 194 economies; 4,633 country-year grid rows) were retrieved from the UN DESA E-Government Knowledgebase (`https://ekap.desa.un.org/`) [@UN_DESA_2024]. The composite EGDI averages the Online Service Index (OSI), Telecommunication Infrastructure Index (TII), and Human Capital Index (HCI), alongside the separate E-Participation Index (EPI). Because UN surveys publish approximately every two years, primary models carry forward the most recent published wave on or before the target year (`*_prior`) to prevent look-ahead leakage; sensitivity checks replace carried-forward values with linear within-country interpolation (`*_interp`).
+
+**World Bank Worldwide Governance Indicators (WGI) and WDI:** Six governance dimensions covering 1996-2025 (2026 revision, `source=3`: Government Effectiveness `GE`, Control of Corruption `CC`, Voice and Accountability `VA`, Rule of Law `RL`, Regulatory Quality `RQ`, and Political Stability `PV`; 205-207 economies) were retrieved directly via World Bank API v2 (`GOV_WGI_*.EST`) [@Kaufmann_2011]. Each indicator spans approximately -2.5 to +2.5, with higher scores indicating stronger governance. An unweighted six-dimension mean (`wgi_composite`) provides an aggregate robustness check. Real GDP per capita at purchasing power parity (`NY.GDP.PCAP.PP.KD`, log-transformed as `log_gdp_pc`) serves as the time-varying economic development control across all regressions (5,958 observations across 202 economies).
+
+### Outcome Variables Across Four Empirical Layers
+
+- **Track 1 (OECD How's Life? Future Well-Being, `DF_HSL_FWB` v1.2):** Annual country-level series from 2006 to 2025 covering 47-48 OECD and partner economies [@OECD_2024_HSL]. The primary dependent variable (`14_3`, `trust_gov`) records the percentage of residents aged 15 or older reporting confidence in the national government (n = 887; mean = 42.44%, SD = 15.45%, range 12.83%-83.49%). Two secondary outcomes probe domain specificity: `14_6` (`corruption_pct`, n = 672, 2012-2025, mean = 60.85, SD = 17.77), representing Transparency International's 0-100 Corruption Perceptions Index where higher values denote lower perceived corruption; and `14_2` (`trust_police`, n = 84 total, n = 54 complete-case TWFE), labeled on a 0-10 scale in OECD metadata. Data hygiene auditing detected an upstream unit discrepancy for Peru in `14_2` (values between 17.18 and 28.22, matching percentage shares rather than a 0-10 scale); because country fixed effects absorb level differences only imperfectly under multiplicative scaling, `M6_AltDV_Police` is retained transparently as an exploratory check rather than confirmatory evidence.
+- **Track 2a (OECD Trust Survey SDMX):** Harmonized 2021 and 2023 survey waves covering 32 countries (52 country-wave rows; 36-40 complete-case TWFE observations for two-wave countries) [@OECD_2024_Trust]. Outcomes distinguish high/moderately high trust in national government (`trust_national_gov`, n = 50, mean = 40.13%), local government (`trust_local_gov`, n = 51, mean = 45.74%), and the civil service (`trust_civil_service`, n = 52, mean = 47.41%). Mechanism controls capture satisfaction with public services (`service_satisfaction`, n = 49, mean = 64.64%) and perceived government responsiveness (`responsiveness`, n = 48, mean = 30.89%).
+- **Track 2b (Eurostat `isoc_ciegi_ac`):** Annual household survey aggregates documenting the percentage of individuals interacting with public authorities online across 30 European economies overlapping Track 1 (479 country-years, 2008-2025). Indicators separate general usage (`egov_any_use`, `I_IUGOV12`/`I_IUGOV1`, n = 479, mean = 54.46%, SD = 21.29%), one-way information retrieval (`egov_info_oneway`, `I_IGOV12IF`, 2008-2021, n = 371, mean = 45.63%, SD = 19.65%), and two-way submission of completed forms (`egov_forms_twoway`, `I_IGOV12RT`, 2008-2021, n = 371, mean = 32.73%, SD = 20.30%).
+- **Track 3 (Wellcome Global Monitor / Our World in Data):** Global 2020 cross-section measuring the share of residents trusting their national government across 106 economies (mean = 54.46%, SD = 18.42%, range 15.80%-94.50%; n = 103 complete-case observations merged with lagged 2019 EGDI, WGI GE, and GDP per capita PPP). Mean WGI GE in Track 3 (0.313, SD = 0.897) lies substantially below Track 1 (0.981, SD = 0.734) and Track 2a (1.359, SD = 0.578), testing whether institutional moderation persists across developing and emerging states.
+
+<!-- table: coverage -->
+
+| Dataset | Variable | n_obs | n_countries | Years | Source |
+| :--- | :--- | ---: | ---: | :---: | :--- |
+| `open_macro_country_year` | `egdi` | 4633 | 194 | 2003-2026 | UN EKAP + WB WGI/WDI |
+| `open_macro_country_year` | `osi` | 4633 | 194 | 2003-2026 | UN EKAP + WB WGI/WDI |
+| `open_macro_country_year` | `epi` | 4633 | 194 | 2003-2026 | UN EKAP + WB WGI/WDI |
+| `open_macro_country_year` | `wgi_ge` | 5373 | 205 | 1996-2025 | UN EKAP + WB WGI/WDI |
+| `open_macro_country_year` | `wgi_composite` | 5508 | 207 | 1996-2025 | UN EKAP + WB WGI/WDI |
+| `open_macro_country_year` | `log_gdp_pc` | 5958 | 202 | 1996-2025 | UN EKAP + WB WGI/WDI |
+| `open_macro_country_year` | `internet_users_pct` | 5727 | 213 | 1996-2025 | UN EKAP + WB WGI/WDI |
+| `Track1_OECD_HSL_20yr` | `trust_gov` | 887 | 47 | 2006-2025 | OECD.WISE.WDP DF_HSL_FWB |
+| `Track1_OECD_HSL_20yr` | `trust_police` | 84 | 32 | 2006-2024 | OECD.WISE.WDP DF_HSL_FWB |
+| `Track1_OECD_HSL_20yr` | `corruption_pct` | 672 | 48 | 2012-2025 | OECD.WISE.WDP DF_HSL_FWB |
+| `Track1_OECD_HSL_20yr` | `egdi_lag1` | 909 | 48 | 2006-2025 | OECD.WISE.WDP DF_HSL_FWB |
+| `Track1_OECD_HSL_20yr` | `wgi_ge_lag1` | 909 | 48 | 2006-2025 | OECD.WISE.WDP DF_HSL_FWB |
+| `Track2a_OECD_Trust_Levels` | `trust_national_gov` | 50 | 32 | 2021-2023 | OECD.GOV.GIP Trust Survey |
+| `Track2a_OECD_Trust_Levels` | `trust_local_gov` | 51 | 32 | 2021-2023 | OECD.GOV.GIP Trust Survey |
+| `Track2a_OECD_Trust_Levels` | `trust_civil_service` | 52 | 32 | 2021-2023 | OECD.GOV.GIP Trust Survey |
+| `Track2a_OECD_Trust_Levels` | `service_satisfaction` | 49 | 32 | 2021-2023 | OECD.GOV.GIP Trust Survey |
+| `Track2a_OECD_Trust_Levels` | `responsiveness` | 48 | 28 | 2021-2023 | OECD.GOV.GIP Trust Survey |
+| `Track2b_Eurostat_Usage_x_Trust` | `trust_gov` | 479 | 30 | 2008-2025 | Eurostat isoc_ciegi_ac x OECD HSL |
+| `Track2b_Eurostat_Usage_x_Trust` | `egov_any_use` | 479 | 30 | 2008-2025 | Eurostat isoc_ciegi_ac x OECD HSL |
+| `Track2b_Eurostat_Usage_x_Trust` | `egov_info_oneway` | 371 | 30 | 2008-2021 | Eurostat isoc_ciegi_ac x OECD HSL |
+| `Track2b_Eurostat_Usage_x_Trust` | `egov_forms_twoway` | 371 | 30 | 2008-2021 | Eurostat isoc_ciegi_ac x OECD HSL |
+| `Track2b_Eurostat_Usage_x_Trust` | `egov_forms_twoway_lag1` | 368 | 29 | 2009-2022 | Eurostat isoc_ciegi_ac x OECD HSL |
+| `Track3_Global_107_CrossSec` | `trust_national_gov` | 106 | 106 | 2020 | Wellcome Global Monitor / OWID |
+| `Track3_Global_107_CrossSec` | `egdi_lag1` | 104 | 104 | 2020 | Wellcome Global Monitor / OWID |
+| `Track3_Global_107_CrossSec` | `wgi_ge_lag1` | 105 | 105 | 2020 | Wellcome Global Monitor / OWID |
+| `Track3_Global_107_CrossSec` | `log_gdp_pc_lag1` | 104 | 104 | 2020 | Wellcome Global Monitor / OWID |
+
+*Table S1. Coverage summary across the harmonized macro base panel and four analytical tracks (retrieval completed December 30, 2026; exact counts drawn from `audited_outputs/tables/table_s1_open_panel_coverage.csv`).*
+
+## Estimation Strategy
+
+All continuous predictors entering interaction or quadratic terms are grand-mean centered (suffix `_c`) so first-order coefficients evaluate marginal effects at sample means. Primary Track 1, Track 2a, and Track 2b specifications estimate two-way fixed-effects (TWFE) linear regressions using `fixest::feols` in R:
+
+$$Y_{it} = \alpha_i + \lambda_t + \beta_1 \text{EGDI}_{i,t-1}^c + \beta_2 \text{WGI}_{i,t-1}^c + \beta_3 (\text{EGDI}_{i,t-1}^c \times \text{WGI}_{i,t-1}^c) + \gamma \ln(\text{GDP}_{i,t-1}) + \varepsilon_{it}$$
+
+Country fixed effects ($\alpha_i$) absorb time-invariant institutional history, colonial legacy, geography, and baseline political culture. Year fixed effects ($\lambda_t$) absorb common macroeconomic shocks, global technological waves, and pandemic disruptions. Standard errors cluster at the country level (`iso3_country_code`) to address arbitrary within-country serial correlation and heteroskedasticity [@Cameron_2015]. One-year lags (`t-1`) reduce mechanical simultaneity between contemporaneous trust fluctuations and macro indices.
+
+Track 1 pairs seven main specifications (`M1_Main` through `M7_AltDV_Corruption`) with eight robustness checks (`R1` through `R8`): contemporaneous `t0` timing (`R1`), two-year lags (`R2`), linearly interpolated EGDI (`R3`), alternative WGI dimensions (`R4` Control of Corruption, `R5` Voice and Accountability, `R6` six-dimension composite), a pre-COVID subsample restricted to 2006-2019 (`R7`), and a 47-iteration leave-one-country-out (LOCO) stability envelope (`R8`). Track 1 also fits a forward-lag placebo (`M5_Placebo_Lead1`) replacing lagged EGDI with `egdi_lead1_c` to test strict timing versus structural co-evolution.
+
+Track 3 lacks a panel dimension and estimates ordinary least squares with HC3 heteroskedasticity-consistent covariance estimators, selected for superior finite-sample bias reduction in cross-sections around 100 observations [@MacKinnon_1985]. Alongside pooled main, interaction, and quadratic models (`G1`-`G3`), median-split subsamples (`G4` low WGI, `G5` high WGI) inspect raw effect directions across governance regimes without imposing parametric linearity on the interaction.
 
 # Results
 
-Present findings derived strictly from files in `audited_outputs/tables/` and `audited_outputs/figures/`.
+## Primary 20-Year OECD Panel (Track 1)
+
+Table 1 reports TWFE estimates from the 2006-2025 OECD How's Life? panel (n = 887 across 47 economies for `M1`-`M5`). In the additive baseline (`M1_Main`), lagged EGDI exhibits a negative but statistically indistinguishable association with government trust (-14.73, SE = 11.94, p = 0.224, within R² = 0.108), reproducing the familiar macro e-government paradox. By contrast, WGI Government Effectiveness displays a strong positive association (13.88, SE = 3.06, p < 0.001): a one-unit improvement in WGI GE corresponds to roughly 13.9 percentage points higher citizen trust in government, holding country and year effects fixed.
+
+Introducing the interaction term (`M2_Interaction_H2`) raises within R² from 0.108 to 0.153 and yields a positive, statistically significant coefficient (`egdi_lag1_c:wgi_ge_lag1_c` = 26.26, SE = 8.96, p = 0.005, 95% CI [8.70, 43.82]). Evaluated at the grand mean of WGI GE (0.981), the conditional EGDI slope sits near zero (-0.04, SE = 10.42, p = 0.997). Moving one standard deviation above the WGI GE mean (+0.734) shifts the implied EGDI slope to approximately +19.2 percentage points per full EGDI unit (roughly +2.5 percentage points per 1-SD EGDI gain of 0.132). Moving one standard deviation below the mean (-0.734) shifts the implied slope to roughly -19.3 percentage points per full EGDI unit. Figure 1 plots these predicted trajectories across low (≤P15), middle (P15-P85), and high (≥P85) WGI GE tiers with delta-method 95% country-clustered confidence ribbons. The estimates reject institutional substitution (H2b) in the long-run panel and support institutional complementarity (H2a).
+
+The quadratic specification (`M3_Nonlinear_H3`) detects pronounced convex curvature rather than an inverted-U: `I(egdi_lag1_c^2)` = 102.04 (SE = 39.61, p = 0.013, 95% CI [24.40, 179.67], within R² = 0.145). Trust returns remain flat or negative across low-to-moderate digital maturity and turn upward only at advanced maturity levels, partially consistent with a threshold form of H3. Subindex decomposition (`M4_Subindex_Decomp`) finds none of the four individual EGDI pillars statistically distinguishable from zero at the 5% level when entered simultaneously (`osi_lag1_c` = -3.28, p = 0.582; `epi_lag1_c` = 2.47, p = 0.487; `tii_lag1_c` = -14.29, p = 0.083; `hci_lag1_c` = 0.11, p = 0.996), whereas WGI GE remains robust (13.82, p < 0.001). Collinearity across subindices limits pillar-level separation within countries.
+
+Diagnostic tests impose important interpretive caution. In the lead-one placebo (`M5_Placebo_Lead1`), `egdi_lead1_c:wgi_ge_lag1_c` reaches 27.95 (SE = 8.34, p = 0.002, within R² = 0.164), closely mirroring the lagged estimate. Because UN EGDI updates biennially and exhibits high within-country serial correlation, this result rules out reading `M2` as an abrupt one-year causal shock; it aligns instead with slow-moving structural co-evolution between digital capacity and governance institutions. Turning to alternative outcomes, neither police trust (`M6_AltDV_Police`, n = 54, interaction = -7.28, p = 0.146; subject to the Peru unit anomaly noted in Data and Methods) nor Transparency International corruption perceptions (`M7_AltDV_Corruption`, n = 672, interaction = -6.49, p = 0.114) reproduces a significant positive interaction, though WGI GE predicts cleaner perceived governance strongly in `M7` (11.48, p < 0.001).
+
+**Table 1.** Track 1 two-way fixed-effects main models (OECD How's Life?, 2006-2025, country-clustered SE).
+
+<!-- table: table1 -->
+
+| Model | Term | Estimate | SE | p | 95% CI | n | R² |
+| :--- | :--- | ---: | ---: | ---: | :---: | ---: | ---: |
+| `M1_Main` | `egdi_lag1_c` | -14.73 | 11.94 | 0.224 | [-38.13, 8.67] | 887 | 0.108 |
+| `M1_Main` | `wgi_ge_lag1_c` | 13.88 | 3.06 | <0.001 | [7.88, 19.89] | 887 | 0.108 |
+| `M1_Main` | `log_gdp_pc_lag1` | 6.89 | 7.20 | 0.344 | [-7.23, 21.01] | 887 | 0.108 |
+| `M2_Interaction_H2` | `egdi_lag1_c` | -0.04 | 10.42 | 0.997 | [-20.47, 20.39] | 887 | 0.153 |
+| `M2_Interaction_H2` | `wgi_ge_lag1_c` | 14.56 | 3.37 | <0.001 | [7.95, 21.17] | 887 | 0.153 |
+| `M2_Interaction_H2` | `log_gdp_pc_lag1` | 11.02 | 6.24 | 0.084 | [-1.21, 23.25] | 887 | 0.153 |
+| `M2_Interaction_H2` | `egdi_lag1_c:wgi_ge_lag1_c` | 26.26 | 8.96 | 0.005 | [8.70, 43.82] | 887 | 0.153 |
+| `M3_Nonlinear_H3` | `egdi_lag1_c` | 3.90 | 10.22 | 0.704 | [-16.14, 23.94] | 887 | 0.145 |
+| `M3_Nonlinear_H3` | `I(I(egdi_lag1_c^2))` | 102.04 | 39.61 | 0.013 | [24.40, 179.67] | 887 | 0.145 |
+| `M3_Nonlinear_H3` | `wgi_ge_lag1_c` | 13.40 | 3.29 | <0.001 | [6.96, 19.84] | 887 | 0.145 |
+| `M3_Nonlinear_H3` | `log_gdp_pc_lag1` | 9.85 | 6.56 | 0.140 | [-3.01, 22.71] | 887 | 0.145 |
+| `M4_Subindex_Decomp` | `osi_lag1_c` | -3.28 | 5.91 | 0.582 | [-14.87, 8.31] | 887 | 0.119 |
+| `M4_Subindex_Decomp` | `epi_lag1_c` | 2.47 | 3.52 | 0.487 | [-4.43, 9.37] | 887 | 0.119 |
+| `M4_Subindex_Decomp` | `tii_lag1_c` | -14.29 | 8.06 | 0.083 | [-30.08, 1.51] | 887 | 0.119 |
+| `M4_Subindex_Decomp` | `hci_lag1_c` | 0.11 | 20.20 | 0.996 | [-39.49, 39.71] | 887 | 0.119 |
+| `M4_Subindex_Decomp` | `wgi_ge_lag1_c` | 13.82 | 2.86 | <0.001 | [8.22, 19.43] | 887 | 0.119 |
+| `M4_Subindex_Decomp` | `log_gdp_pc_lag1` | 7.61 | 6.92 | 0.277 | [-5.96, 21.18] | 887 | 0.119 |
+| `M5_Placebo_Lead1` | `egdi_lead1_c` | 3.50 | 10.59 | 0.742 | [-17.25, 24.25] | 887 | 0.164 |
+| `M5_Placebo_Lead1` | `wgi_ge_lag1_c` | 15.16 | 3.37 | <0.001 | [8.55, 21.77] | 887 | 0.164 |
+| `M5_Placebo_Lead1` | `log_gdp_pc_lag1` | 11.05 | 6.09 | 0.076 | [-0.90, 23.00] | 887 | 0.164 |
+| `M5_Placebo_Lead1` | `egdi_lead1_c:wgi_ge_lag1_c` | 27.95 | 8.34 | 0.002 | [11.61, 44.29] | 887 | 0.164 |
+| `M6_AltDV_Police` | `egdi_lag1_c` | 5.90 | 5.04 | 0.295 | [-3.99, 15.78] | 54 | 0.281 |
+| `M6_AltDV_Police` | `wgi_ge_lag1_c` | 4.34 | 1.91 | 0.072 | [0.61, 8.08] | 54 | 0.281 |
+| `M6_AltDV_Police` | `log_gdp_pc_lag1` | -4.52 | 5.99 | 0.484 | [-16.27, 7.22] | 54 | 0.281 |
+| `M6_AltDV_Police` | `egdi_lag1_c:wgi_ge_lag1_c` | -7.28 | 4.23 | 0.146 | [-15.57, 1.01] | 54 | 0.281 |
+| `M7_AltDV_Corruption` | `egdi_lag1_c` | 4.68 | 5.71 | 0.416 | [-6.51, 15.88] | 672 | 0.251 |
+| `M7_AltDV_Corruption` | `wgi_ge_lag1_c` | 11.48 | 2.07 | <0.001 | [7.42, 15.54] | 672 | 0.251 |
+| `M7_AltDV_Corruption` | `log_gdp_pc_lag1` | -3.36 | 4.78 | 0.485 | [-12.73, 6.00] | 672 | 0.251 |
+| `M7_AltDV_Corruption` | `egdi_lag1_c:wgi_ge_lag1_c` | -6.49 | 4.03 | 0.114 | [-14.38, 1.41] | 672 | 0.251 |
+
+![Track 1 TWFE predicted trust in government across lagged UN EGDI by WGI Government Effectiveness tier (47 economies, 2006-2025; delta-method 95% country-clustered CI).](../audited_outputs/figures/fig1_track1_marginal_effects.png)
+
+## Sensitivity, Timing, and Leave-One-Country-Out Checks
+
+Table 2 documents eight robustness checks on the Track 1 interaction term. Changing lag structure leaves the complementarity finding virtually unchanged: contemporaneous timing (`R1_Contemporaneous_t0`) estimates 26.75 (SE = 9.05, p = 0.005, n = 887), and a two-year lag (`R2_Lag2`) estimates 24.27 (SE = 9.04, p = 0.010, n = 887). Replacing carried-forward EGDI with linear interpolation (`R3_Interpolated_EGDI`) slightly strengthens the coefficient to 28.39 (SE = 9.35, p = 0.004, n = 887).
+
+Alternative governance dimensions reveal theoretically informative variation. Voice and Accountability (`R5_AltWGI_VA`) yields the largest interaction (41.28, SE = 11.80, p = 0.001, n = 887), and the six-dimension WGI composite (`R6_AltWGI_Composite`) yields 30.49 (SE = 12.14, p = 0.016, n = 887). Control of Corruption (`R4_AltWGI_CC`) remains positive at 14.37 (SE = 8.56) but crosses the conventional significance threshold only marginally (p = 0.100). This pattern suggests democratic accountability and administrative effectiveness condition digital trust returns more tightly than corruption perceptions alone.
+
+Restricting the sample to pre-pandemic years (`R7_PreCOVID_le2019`, n = 608) raises the interaction to 34.98 (SE = 12.10, p = 0.006), demonstrating that COVID-19 disruptions did not generate the Track 1 result. Leave-one-country-out re-estimation across all 47 economies (`R8_LOCO_Interaction_Range`) produces a mean interaction of 26.28 (SD = 1.48) bounded tightly between 22.82 and 31.79, confirming that no single country drives the estimate.
+
+**Table 2.** Track 1 robustness specifications and leave-one-country-out stability (2006-2025, country-clustered SE).
+
+<!-- table: table2 -->
+
+| Model | Term | Estimate | SE | p | 95% CI | n | R² |
+| :--- | :--- | ---: | ---: | ---: | :---: | ---: | ---: |
+| `R1_Contemporaneous_t0` | `egdi_t0_c` | 0.22 | 10.42 | 0.983 | [-20.21, 20.64] | 887 | 0.189 |
+| `R1_Contemporaneous_t0` | `wgi_ge_t0_c` | 14.95 | 3.30 | <0.001 | [8.47, 21.43] | 887 | 0.189 |
+| `R1_Contemporaneous_t0` | `log_gdp_pc_t0` | 16.28 | 6.15 | 0.011 | [4.23, 28.33] | 887 | 0.189 |
+| `R1_Contemporaneous_t0` | `egdi_t0_c:wgi_ge_t0_c` | 26.75 | 9.05 | 0.005 | [9.01, 44.48] | 887 | 0.189 |
+| `R2_Lag2` | `egdi_lag2_c` | 0.57 | 10.80 | 0.958 | [-20.59, 21.73] | 887 | 0.111 |
+| `R2_Lag2` | `wgi_ge_lag2_c` | 13.69 | 3.71 | <0.001 | [6.42, 20.96] | 887 | 0.111 |
+| `R2_Lag2` | `log_gdp_pc_lag2` | 5.65 | 6.31 | 0.375 | [-6.72, 18.02] | 887 | 0.111 |
+| `R2_Lag2` | `egdi_lag2_c:wgi_ge_lag2_c` | 24.27 | 9.04 | 0.010 | [6.55, 41.99] | 887 | 0.111 |
+| `R3_Interpolated_EGDI` | `egdi_interp_lag1_c` | 2.13 | 11.76 | 0.857 | [-20.92, 25.17] | 887 | 0.159 |
+| `R3_Interpolated_EGDI` | `wgi_ge_lag1_c` | 14.69 | 3.40 | <0.001 | [8.02, 21.36] | 887 | 0.159 |
+| `R3_Interpolated_EGDI` | `log_gdp_pc_lag1` | 11.33 | 6.18 | 0.073 | [-0.79, 23.44] | 887 | 0.159 |
+| `R3_Interpolated_EGDI` | `egdi_interp_lag1_c:wgi_ge_lag1_c` | 28.39 | 9.35 | 0.004 | [10.07, 46.72] | 887 | 0.159 |
+| `R4_AltWGI_CC` | `egdi_lag1_c` | -4.58 | 10.04 | 0.650 | [-24.25, 15.10] | 887 | 0.132 |
+| `R4_AltWGI_CC` | `wgi_cc_lag1_c` | 13.31 | 3.35 | <0.001 | [6.74, 19.88] | 887 | 0.132 |
+| `R4_AltWGI_CC` | `log_gdp_pc_lag1` | 11.93 | 6.18 | 0.060 | [-0.17, 24.04] | 887 | 0.132 |
+| `R4_AltWGI_CC` | `egdi_lag1_c:wgi_cc_lag1_c` | 14.37 | 8.56 | 0.100 | [-2.40, 31.14] | 887 | 0.132 |
+| `R5_AltWGI_VA` | `egdi_lag1_c` | 5.17 | 10.24 | 0.616 | [-14.89, 25.24] | 887 | 0.132 |
+| `R5_AltWGI_VA` | `wgi_va_lag1_c` | 3.32 | 4.01 | 0.413 | [-4.55, 11.18] | 887 | 0.132 |
+| `R5_AltWGI_VA` | `log_gdp_pc_lag1` | 22.53 | 5.60 | <0.001 | [11.56, 33.51] | 887 | 0.132 |
+| `R5_AltWGI_VA` | `egdi_lag1_c:wgi_va_lag1_c` | 41.28 | 11.80 | 0.001 | [18.15, 64.41] | 887 | 0.132 |
+| `R6_AltWGI_Composite` | `egdi_lag1_c` | 0.73 | 9.81 | 0.941 | [-18.49, 19.95] | 887 | 0.156 |
+| `R6_AltWGI_Composite` | `wgi_composite_lag1_c` | 16.97 | 5.37 | 0.003 | [6.44, 27.51] | 887 | 0.156 |
+| `R6_AltWGI_Composite` | `log_gdp_pc_lag1` | 12.79 | 6.29 | 0.048 | [0.46, 25.11] | 887 | 0.156 |
+| `R6_AltWGI_Composite` | `egdi_lag1_c:wgi_composite_lag1_c` | 30.49 | 12.14 | 0.016 | [6.69, 54.29] | 887 | 0.156 |
+| `R7_PreCOVID_le2019` | `egdi_lag1_c` | -15.29 | 12.35 | 0.222 | [-39.49, 8.91] | 608 | 0.166 |
+| `R7_PreCOVID_le2019` | `wgi_ge_lag1_c` | 13.79 | 3.85 | <0.001 | [6.24, 21.33] | 608 | 0.166 |
+| `R7_PreCOVID_le2019` | `log_gdp_pc_lag1` | 24.48 | 9.59 | 0.014 | [5.68, 43.27] | 608 | 0.166 |
+| `R7_PreCOVID_le2019` | `egdi_lag1_c:wgi_ge_lag1_c` | 34.98 | 12.10 | 0.006 | [11.27, 58.69] | 608 | 0.166 |
+| `R8_LOCO_Interaction_Range` | `egdi_lag1_c:wgi_ge_lag1_c` | 26.28 | 1.48 | NA | [22.82, 31.79] | 47 | NA |
+
+## Multi-Level Government Trust (Track 2a: OECD Trust Survey)
+
+Table 3 disaggregates trust into national government, local government, and civil service tiers across the 2021 and 2023 waves of the OECD Trust Survey (32 countries; 36-40 complete-case TWFE observations). WGI Government Effectiveness remains positive for national government (44.64, SE = 17.23, p = 0.019) and local government (24.58, SE = 11.55, p = 0.047).
+
+In sharp contrast to Track 1, all three two-wave interaction estimates carry negative signs. For national government (`National_Gov_Interaction`, n = 36), `egdi_lag1_c:wgi_ge_lag1_c` equals -255.10 (SE = 183.82, p = 0.183); for civil service (`Civil_Service_Interaction`, n = 40), -199.66 (SE = 131.96, p = 0.147); and for local government (`Local_Gov_Interaction`, n = 38), -295.30 (SE = 117.47, p = 0.022, 95% CI [-525.55, -65.05]). Figure 2 displays the wide confidence intervals reflecting two-wave within-country identification across a narrow governance band (mean WGI GE = 1.359, minimum = -0.094). Adding perceived service satisfaction and government responsiveness to the national government model (`National_Gov_Mechanism_Controls`, n = 32) raises within R² sharply to 0.763: responsiveness dominates (0.77, SE = 0.17, p < 0.001), service satisfaction shows no direct residual effect (0.01, p = 0.921), and the interaction becomes borderline negative (-411.50, SE = 196.51, p = 0.054).
+
+The divergence between Track 1 (20 years, positive interaction) and Track 2a (2 pandemic-adjacent waves, negative local interaction) merits careful attention. With only two consecutive survey waves separated by two years during post-pandemic inflation and emergency digital rollouts, first-differenced variation in EGDI and WGI GE shrinks substantially relative to Track 1, amplifying sensitivity to transient shocks and inflating coefficient magnitudes per unit change. Within OECD countries already operating near the digital ceiling (mean EGDI = 0.875), short-run expansions may temporarily generate larger catch-up gains in moderately effective local administrations, whereas structural cross-decade trajectories reward sustained institutional complementarity.
+
+**Table 3.** Track 2a multi-level TWFE estimates (OECD Trust Survey, 2021-2023, country-clustered SE).
+
+<!-- table: table3 -->
+
+| Model | Term | Estimate | SE | p | 95% CI | n | R² |
+| :--- | :--- | ---: | ---: | ---: | :---: | ---: | ---: |
+| `National_Gov_Interaction` | `egdi_lag1_c` | 72.44 | 79.19 | 0.373 | [-82.77, 227.65] | 36 | 0.406 |
+| `National_Gov_Interaction` | `wgi_ge_lag1_c` | 44.64 | 17.23 | 0.019 | [10.86, 78.42] | 36 | 0.406 |
+| `National_Gov_Interaction` | `log_gdp_pc_lag1` | -53.52 | 71.40 | 0.464 | [-193.47, 86.43] | 36 | 0.406 |
+| `National_Gov_Interaction` | `egdi_lag1_c:wgi_ge_lag1_c` | -255.10 | 183.82 | 0.183 | [-615.40, 105.20] | 36 | 0.406 |
+| `Local_Gov_Interaction` | `egdi_lag1_c` | -49.80 | 55.60 | 0.382 | [-158.77, 59.17] | 38 | 0.191 |
+| `Local_Gov_Interaction` | `wgi_ge_lag1_c` | 24.58 | 11.55 | 0.047 | [1.94, 47.22] | 38 | 0.191 |
+| `Local_Gov_Interaction` | `log_gdp_pc_lag1` | -64.40 | 44.99 | 0.169 | [-152.57, 23.78] | 38 | 0.191 |
+| `Local_Gov_Interaction` | `egdi_lag1_c:wgi_ge_lag1_c` | -295.30 | 117.47 | 0.022 | [-525.55, -65.05] | 38 | 0.191 |
+| `Civil_Service_Interaction` | `egdi_lag1_c` | 41.90 | 68.98 | 0.551 | [-93.30, 177.09] | 40 | 0.293 |
+| `Civil_Service_Interaction` | `wgi_ge_lag1_c` | 18.92 | 11.53 | 0.117 | [-3.68, 41.53] | 40 | 0.293 |
+| `Civil_Service_Interaction` | `log_gdp_pc_lag1` | -13.54 | 39.85 | 0.738 | [-91.63, 64.56] | 40 | 0.293 |
+| `Civil_Service_Interaction` | `egdi_lag1_c:wgi_ge_lag1_c` | -199.66 | 131.96 | 0.147 | [-458.30, 58.97] | 40 | 0.293 |
+| `National_Gov_Mechanism_Controls` | `egdi_lag1_c` | -54.98 | 100.16 | 0.591 | [-251.29, 141.33] | 32 | 0.763 |
+| `National_Gov_Mechanism_Controls` | `wgi_ge_lag1_c` | 22.77 | 9.69 | 0.033 | [3.78, 41.75] | 32 | 0.763 |
+| `National_Gov_Mechanism_Controls` | `log_gdp_pc_lag1` | -84.27 | 53.75 | 0.138 | [-189.63, 21.09] | 32 | 0.763 |
+| `National_Gov_Mechanism_Controls` | `service_satisfaction` | 0.01 | 0.15 | 0.921 | [-0.27, 0.30] | 32 | 0.763 |
+| `National_Gov_Mechanism_Controls` | `responsiveness` | 0.77 | 0.17 | <0.001 | [0.45, 1.10] | 32 | 0.763 |
+| `National_Gov_Mechanism_Controls` | `egdi_lag1_c:wgi_ge_lag1_c` | -411.50 | 196.51 | 0.054 | [-796.67, -26.33] | 32 | 0.763 |
+
+![Track 2a TWFE coefficient estimates comparing national government, local government, and civil service trust across 2021-2023 OECD Trust Survey waves (95% country-clustered CI).](../audited_outputs/figures/fig2_track2a_central_vs_local.png)
+
+## Actual Citizen Usage and Channel Differentiation (Track 2b: Eurostat)
+
+Table 4 replaces supply-side UN indices with actual citizen e-government interaction across 30 European economies (n = 368 to 449). Consistent with the supply-side Track 1 null, none of the lagged usage measures display a statistically significant average effect at the grand mean: `egov_any_use_lag1_c` = 0.10 (SE = 0.08, p = 0.259), `egov_info_oneway_lag1_c` = 0.07 (SE = 0.07, p = 0.385), and `egov_forms_twoway_lag1_c` = -0.00 (SE = 0.09, p = 0.971). WGI Government Effectiveness remains robustly positive across all five specifications (20.23 to 22.39, all p < 0.001).
+
+All three interaction terms point in the institutional complementarity direction (H2a), though with weaker statistical precision than Track 1: general usage × WGI GE (`C1_AnyUse_x_WGI`) = 0.14 (SE = 0.08, p = 0.085, 95% CI [-0.01, 0.30], n = 449); one-way information × WGI GE (`C2_OneWay_Info_x_WGI`) = 0.14 (SE = 0.10, p = 0.158, n = 368); and two-way form submission × WGI GE (`C3_TwoWay_Forms_x_WGI`) = 0.16 (SE = 0.10, p = 0.103, n = 368). Because Eurostat usage scales run from 0 to 100 percentage points rather than 0 to 1, an interaction near 0.14 to 0.16 corresponds to roughly +1.4 to +1.6 percentage points higher trust per 10-percentage-point rise in citizen usage for each one-unit gain in WGI GE. In direct horse-race regressions without interactions (`C4_HorseRace_OneWay_vs_TwoWay` and `C5_SupplyEGDI_vs_DemandForms`), neither channel nor supply EGDI achieves significance once WGI GE enters. Thus, Figure 3 illustrates strong raw cross-sectional correlations between both usage channels and trust across Europe that attenuate sharply once country fixed effects remove permanent institutional differences—providing only suggestive, inconclusive support for H4.
+
+**Table 4.** Track 2b Eurostat actual citizen e-government usage and channel TWFE models (30 European economies, 2008-2025, country-clustered SE).
+
+<!-- table: table4 -->
+
+| Model | Term | Estimate | SE | p | 95% CI | n | R² |
+| :--- | :--- | ---: | ---: | ---: | :---: | ---: | ---: |
+| `C1_AnyUse_x_WGI` | `egov_any_use_lag1_c` | 0.10 | 0.08 | 0.259 | [-0.07, 0.26] | 449 | 0.174 |
+| `C1_AnyUse_x_WGI` | `wgi_ge_lag1_c` | 21.20 | 3.73 | <0.001 | [13.88, 28.52] | 449 | 0.174 |
+| `C1_AnyUse_x_WGI` | `log_gdp_pc_lag1` | 2.30 | 8.15 | 0.780 | [-13.68, 18.28] | 449 | 0.174 |
+| `C1_AnyUse_x_WGI` | `egov_any_use_lag1_c:wgi_ge_lag1_c` | 0.14 | 0.08 | 0.085 | [-0.01, 0.30] | 449 | 0.174 |
+| `C2_OneWay_Info_x_WGI` | `egov_info_oneway_lag1_c` | 0.07 | 0.07 | 0.385 | [-0.08, 0.21] | 368 | 0.152 |
+| `C2_OneWay_Info_x_WGI` | `wgi_ge_lag1_c` | 21.33 | 3.90 | <0.001 | [13.68, 28.99] | 368 | 0.152 |
+| `C2_OneWay_Info_x_WGI` | `log_gdp_pc_lag1` | 1.23 | 10.86 | 0.910 | [-20.05, 22.52] | 368 | 0.152 |
+| `C2_OneWay_Info_x_WGI` | `egov_info_oneway_lag1_c:wgi_ge_lag1_c` | 0.14 | 0.10 | 0.158 | [-0.05, 0.33] | 368 | 0.152 |
+| `C3_TwoWay_Forms_x_WGI` | `egov_forms_twoway_lag1_c` | -0.00 | 0.09 | 0.971 | [-0.18, 0.18] | 368 | 0.157 |
+| `C3_TwoWay_Forms_x_WGI` | `wgi_ge_lag1_c` | 22.39 | 3.75 | <0.001 | [15.05, 29.73] | 368 | 0.157 |
+| `C3_TwoWay_Forms_x_WGI` | `log_gdp_pc_lag1` | 3.69 | 11.03 | 0.740 | [-17.92, 25.30] | 368 | 0.157 |
+| `C3_TwoWay_Forms_x_WGI` | `egov_forms_twoway_lag1_c:wgi_ge_lag1_c` | 0.16 | 0.10 | 0.103 | [-0.03, 0.35] | 368 | 0.157 |
+| `C4_HorseRace_OneWay_vs_TwoWay` | `egov_info_oneway_lag1_c` | 0.05 | 0.07 | 0.425 | [-0.08, 0.18] | 368 | 0.135 |
+| `C4_HorseRace_OneWay_vs_TwoWay` | `egov_forms_twoway_lag1_c` | -0.00 | 0.10 | 1.000 | [-0.19, 0.19] | 368 | 0.135 |
+| `C4_HorseRace_OneWay_vs_TwoWay` | `wgi_ge_lag1_c` | 20.23 | 3.80 | <0.001 | [12.78, 27.68] | 368 | 0.135 |
+| `C4_HorseRace_OneWay_vs_TwoWay` | `log_gdp_pc_lag1` | 0.28 | 11.03 | 0.980 | [-21.35, 21.91] | 368 | 0.135 |
+| `C5_SupplyEGDI_vs_DemandForms` | `egdi_lag1_c` | 0.83 | 11.61 | 0.944 | [-21.92, 23.58] | 368 | 0.132 |
+| `C5_SupplyEGDI_vs_DemandForms` | `egov_forms_twoway_lag1_c` | 0.02 | 0.10 | 0.803 | [-0.16, 0.21] | 368 | 0.132 |
+| `C5_SupplyEGDI_vs_DemandForms` | `wgi_ge_lag1_c` | 20.30 | 3.80 | <0.001 | [12.84, 27.75] | 368 | 0.132 |
+| `C5_SupplyEGDI_vs_DemandForms` | `log_gdp_pc_lag1` | 0.24 | 11.35 | 0.983 | [-22.00, 22.48] | 368 | 0.132 |
+
+![Track 2b unadjusted pooled associations between actual citizen e-government usage and trust in government across 30 European economies (2008-2021): one-way information access vs. two-way form submission.](../audited_outputs/figures/fig3_track2b_oneway_vs_twoway.png)
+
+## Global External Validity (Track 3: 103 Economies Worldwide)
+
+Table 5 tests whether institutional complementarity persists outside high-income Europe and the OECD using the 2020 Wellcome Global Monitor cross-section (n = 103 complete-case economies, HC3 standard errors). In the additive model (`G1_Main`), lagged 2019 EGDI carries a negative, imprecise coefficient (-14.71, SE = 29.74, p = 0.622), whereas WGI GE strongly predicts national government trust (15.90, SE = 4.25, p < 0.001, R² = 0.167).
+
+Adding the interaction term (`G2_Interaction_H2`) raises R² to 0.204 and recovers a positive, statistically significant coefficient (`egdi_lag1_c:wgi_ge_lag1_c` = 28.03, SE = 13.25, p = 0.037, 95% CI [2.07, 53.99]). Despite completely different outcome surveys, sample composition (103 global economies vs. 47 OECD/partner economies), and identification strategy (cross-sectional HC3 vs. 20-year TWFE), the global interaction point estimate (28.03) matches the Track 1 panel estimate (26.26) within 1.8 points.
+
+The global quadratic fit (`G3_Nonlinear_H3`) displays a positive but imprecise squared term (62.87, SE = 62.31, p = 0.315). Visually, Figure 4 displays the shallow U-shaped curve across 104 plotted economies (low-income states span wide trust dispersion reflecting diverse political regimes, while high-EGDI, high-WGI economies cluster tightly toward higher trust). Median-split regressions (`G4_LowWGI_Subsample`, n = 52; `G5_HighWGI_Subsample`, n = 51) yield positive yet noisy EGDI point estimates in both halves (22.35, p = 0.461 vs. 30.99, p = 0.555), confirming that continuous interaction modeling better captures institutional moderation than coarse binary splits.
+
+**Table 5.** Track 3 global cross-sectional OLS estimates (Wellcome Global Monitor / OWID, 2020, HC3 robust SE).
+
+<!-- table: table5 -->
+
+| Model | Term | Estimate | SE | p | 95% CI | n | R² |
+| :--- | :--- | ---: | ---: | ---: | :---: | ---: | ---: |
+| `G1_Main` | `(Intercept)` | 130.98 | 46.22 | 0.006 | [40.38, 221.58] | 103 | 0.167 |
+| `G1_Main` | `egdi_lag1_c` | -14.71 | 29.74 | 0.622 | [-72.99, 43.57] | 103 | 0.167 |
+| `G1_Main` | `wgi_ge_lag1_c` | 15.90 | 4.25 | <0.001 | [7.58, 24.23] | 103 | 0.167 |
+| `G1_Main` | `log_gdp_pc_lag1` | -7.75 | 4.70 | 0.102 | [-16.97, 1.46] | 103 | 0.167 |
+| `G2_Interaction_H2` | `(Intercept)` | 143.13 | 46.71 | 0.003 | [51.58, 234.68] | 103 | 0.204 |
+| `G2_Interaction_H2` | `egdi_lag1_c` | 14.15 | 29.95 | 0.638 | [-44.55, 72.84] | 103 | 0.204 |
+| `G2_Interaction_H2` | `wgi_ge_lag1_c` | 11.04 | 4.78 | 0.023 | [1.68, 20.41] | 103 | 0.204 |
+| `G2_Interaction_H2` | `log_gdp_pc_lag1` | -9.38 | 4.74 | 0.051 | [-18.68, -0.09] | 103 | 0.204 |
+| `G2_Interaction_H2` | `egdi_lag1_c:wgi_ge_lag1_c` | 28.03 | 13.25 | 0.037 | [2.07, 53.99] | 103 | 0.204 |
+| `G3_Nonlinear_H3` | `(Intercept)` | 133.97 | 46.18 | 0.005 | [43.46, 224.49] | 103 | 0.176 |
+| `G3_Nonlinear_H3` | `egdi_lag1_c` | 2.25 | 30.46 | 0.941 | [-57.45, 61.96] | 103 | 0.176 |
+| `G3_Nonlinear_H3` | `I(I(egdi_lag1_c^2))` | 62.87 | 62.31 | 0.315 | [-59.25, 184.99] | 103 | 0.176 |
+| `G3_Nonlinear_H3` | `wgi_ge_lag1_c` | 13.41 | 4.85 | 0.007 | [3.90, 22.91] | 103 | 0.176 |
+| `G3_Nonlinear_H3` | `log_gdp_pc_lag1` | -8.27 | 4.67 | 0.079 | [-17.42, 0.87] | 103 | 0.176 |
+| `G4_LowWGI_Subsample` | `(Intercept)` | 158.46 | 55.20 | 0.006 | [50.27, 266.65] | 52 | 0.082 |
+| `G4_LowWGI_Subsample` | `egdi_lag1_c` | 22.35 | 30.11 | 0.461 | [-36.65, 81.36] | 52 | 0.082 |
+| `G4_LowWGI_Subsample` | `log_gdp_pc_lag1` | -11.33 | 5.68 | 0.052 | [-22.45, -0.20] | 52 | 0.082 |
+| `G5_HighWGI_Subsample` | `(Intercept)` | 28.83 | 116.79 | 0.806 | [-200.08, 257.74] | 51 | 0.103 |
+| `G5_HighWGI_Subsample` | `egdi_lag1_c` | 30.99 | 52.11 | 0.555 | [-71.15, 133.13] | 51 | 0.103 |
+| `G5_HighWGI_Subsample` | `log_gdp_pc_lag1` | 2.40 | 11.70 | 0.839 | [-20.54, 25.33] | 51 | 0.103 |
+
+![Track 3 global cross-section of lagged UN EGDI (2019) vs. share trusting national government (2020) across 104 economies, colored by WGI Government Effectiveness with quadratic OLS fit and 95% CI.](../audited_outputs/figures/fig4_track3_global_107_scatter.png)
 
 # Discussion
 
-Interpret the empirical results, methodological limitations, and implications for policy and research.
+## Reconciling the E-Government Paradox
+
+Synthesizing all four empirical layers resolves a long-standing puzzle in digital government scholarship. Across both the 20-year OECD panel (`M1_Main`: -14.73, p = 0.224) and the 103-country global cross-section (`G1_Main`: -14.71, p = 0.622), average associations between digital maturity and citizen trust sit indistinguishable from zero. Evaluating unconditional averages hides opposite slopes across institutional regimes. In strong administrative environments, expanding digital government pairs with durable gains in citizen confidence (`M2_Interaction_H2`: 26.26, p = 0.005; `G2_Interaction_H2`: 28.03, p = 0.037). In weaker institutional contexts, digital expansion alone fails to raise trust and can align with declining confidence when heightened expectations collide with uneven administrative execution [@Oliver_1980; @Morgeson_2010; @Zhang_2021].
+
+Comparing Track 1 against Track 2a clarifies why prior literature yields conflicting estimates [@Fifaliana_2026; @Nyadzi_2026; @Virnandes_2025]. Studies examining multi-decade evolution or wide cross-national institutional variation identify complementarity (H2a). By contrast, narrow two-wave comparisons inside already-mature OECD systems during acute crises (2021-2023) capture short-term adjustment dynamics, where local government trust exhibited a negative interaction (-295.30, p = 0.022). Notably, adding perceived responsiveness in Track 2a elevates within R² to 0.763 (responsiveness = 0.77, p < 0.001) while erasing any residual link to basic service satisfaction (0.01, p = 0.921). Citizens respond not merely to functional web portals, but to whether public authorities visibly hear, process, and answer their concerns [@Kim_2012; @Grimmelikhuijsen_2013; @OECD_2024_Trust].
+
+## Theoretical Contributions and Policy Relevance
+
+These findings revise two common assumptions in public administration theory. First, digital transformation does not substitute for foundational governance capacity at macro horizons. Consistent with organizational trust models emphasizing ability, benevolence, and integrity [@Mayer_1995; @Bannister_2011; @Janssen_2018], online portals operate as credibility amplifiers: citizens evaluate digital touchpoints through their baseline confidence in whether agencies execute rules fairly and reliably. Second, the strong moderating role of Voice and Accountability (`R5_AltWGI_VA`: 41.28, p = 0.001) alongside Government Effectiveness (26.26, p = 0.005) indicates that democratic openness and administrative competence jointly condition digital returns, echoing comparative transparency findings [@Cucciniello_2017; @Wang_2022; @Bauhr_2013].
+
+For public-sector digital strategy, the convex maturity curve (`M3_Nonlinear_H3`: 102.04, p = 0.013) and weak unconditional Eurostat usage slopes (`C1`-`C5`) caution against treating portal launches or e-service counts as standalone trust interventions. Agencies operating in lower-capacity institutional settings benefit from sequencing foundational reforms—predictable case handling, independent oversight, responsive feedback loops, and staff accountability—before expecting high-visibility digital portals to reverse public skepticism. In high-WGI administrations, sustaining trust returns depends on pairing advanced two-way platforms with transparent responsiveness rather than expanding one-way informational websites.
+
+## Methodological Limitations and Future Research
+
+Four limitations constrain causal interpretation and guide subsequent research. First, macro-level relationships cannot substitute for individual-level causal identification without risking ecological fallacy. Track 2b moves closer to behavioral engagement by tracking citizen usage shares rather than government supply indices, yet still operates on country-year aggregates; micro-level longitudinal panels and field experiments linking verified service interactions to subsequent institutional trust remain essential [@Buell_2021; @Chen_2026]. Second, the positive lead-one placebo in Track 1 (`M5_Placebo_Lead1`: 27.95, p = 0.002) signals that biennial UN EGDI and slowly shifting WGI series co-evolve over multi-year horizons rather than exogenous annual shocks. Interpreted strictly, the models establish conditional structural associations net of country and year fixed effects rather than quasi-experimental treatment effects. Third, sample size limits power in Track 2a (36-40 complete-case TWFE observations across two waves), and the upstream OECD SDMX unit discrepancy for Peru in `14_2` prevents strong claims regarding police trust. Re-estimating Track 2a once the 2025 OECD Trust Survey wave enters public SDMX feeds will test whether the negative local-government interaction persists beyond the immediate post-pandemic window. Fourth, Eurostat channel series (`I_IGOV12IF` and `I_IGOV12RT`) terminate in 2021 under updated questionnaire definitions, preventing direct tracking of AI-enabled public interfaces and mobile identity wallets introduced after 2022 [@Pande_2025; @Pickering_2026; @Nugmanova_2026].
 
 # Conclusion
 
-Summarize the core contribution concisely.
+Drawing on four harmonized, zero-paywall public datasets spanning up to 103 economies and two decades (2006-2025), this study evaluates when digital government maturity corresponds to higher citizen trust in government. Unconditional EGDI effects remain statistically indistinguishable from zero in both longitudinal OECD panels and global cross-sections. Once conditioned on institutional governance quality, digital maturity displays a consistent positive interaction with WGI Government Effectiveness in the 20-year OECD panel (26.26, p = 0.005; stable across all 47 leave-one-country-out iterations) and the 103-country global cross-section (28.03, p = 0.037), with suggestive positive alignment in European actual citizen usage (0.142 to 0.164). Short two-wave post-pandemic evidence for local government trust diverges (-295.30, p = 0.022), and a significant lead-one placebo (27.95, p = 0.002) confirms slow-moving institutional-digital co-evolution rather than rapid annual shocks. Digital modernization yields durable trust dividends primarily where capable, accountable institutions back online interfaces with visible responsiveness.
+
+# Declarations
+
+**Funding:** Anonymized for peer review.
+
+**Competing Interests:** The author declares no known competing financial interests or personal relationships that could have appeared to influence the work reported in this article.
+
+**Preregistration and Amendment Transparency:** The initial research protocol was preregistered under embargo prior to confirmatory estimation, and a timestamped amendment documenting the transparent pivot to the four-layer open-data panel design is maintained with the replication archive. An anonymized view-only link is provided separately through the submission portal to preserve double-anonymous review.
+
+**Data and Code Availability:** All empirical data originate from free official public APIs: UN DESA E-Government Knowledgebase (`https://ekap.desa.un.org/`), World Bank WGI/WDI API v2, OECD How's Life? SDMX (`DF_HSL_FWB`), OECD Trust Survey SDMX (`OECD.GOV.GIP`), Eurostat (`isoc_ciegi_ac`), and Wellcome Global Monitor via Our World in Data. All Python/R pipeline scripts, configuration files, audited CSV tables, 300 DPI figures, and automated verification checks are archived for peer review via an anonymized view-only repository link (public repository URL restored upon acceptance).
+
+**Declaration of Generative AI Use in Scientific Writing:** During preparation of this work, generative AI tools were used strictly for pipeline code scaffolding, automated style/compliance auditing, and English language editing. The author reviewed, verified, and takes full responsibility for the research design, primary-source citation verification, statistical execution, numerical reconciliation, and final text.
 
 # References
 
-<!-- Citations are managed in manuscript/references.bib after DOI verification. -->
+::: {#refs}
+:::

@@ -67,3 +67,54 @@ exaggeration_words:
   - "paradigm-shattering"
   - "astonishingly"
   - "dramatically proves"
+
+forbid_two_part_title: true
+forbid_first_person_plural: true
+abstract_word_min_full_manuscript: 150
+
+focal_ai_markers:
+  - "delve"
+  - "underscore"
+  - "meticulous"
+  - "intricate"
+  - "pivotal"
+  - "tapestry"
+  - "realm"
+  - "testament"
+  - "showcase"
+  - "commendable"
+  - "crucial"
+  - "boast"
+
+cliche_implication_markers:
+  - "theoretical and practical implications"
+  - "managerial implications"
+  - "practical implications"
+  - "bridges the gap"
+  - "bridge the gap"
+  - "bridging the gap"
+  - "sheds light on"
+  - "sheds new light on"
+  - "valuable insights"
+  - "actionable insights"
+  - "pave the way"
+  - "paves the way"
+  - "paving the way"
+
+banned_ai_tells:
+  - "moreover"
+  - "furthermore"
+  - "additionally"
+  - "tapestry"
+  - "nuanced"
+  - "multifaceted"
+  - "foster"
+  - "landscape"
+  - "interplay"
+  - "imperative"
+  - "illuminating"
+  - "yet little is known"
+  - "at the same time"
+  - "meanwhile"
+  - "in this sense"
+  - "practical lesson is straightforward"

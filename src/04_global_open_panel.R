@@ -306,14 +306,14 @@ main <- function() {
           facet_wrap(~ term_lbl, scales = "free_x", ncol = 3) +
           scale_color_manual(values = c("#1f5a8a", "#c0392b", "#27ae60")) +
           labs(
-            title = "Track 2a: Central vs. Local vs. Civil Service Trust (OECD Trust Survey, 2021-2023)",
+            title = "Track 2a: Central, Local, and Civil Service Trust (OECD, 2021-2023)",
             subtitle = "TWFE coefficients with 95% country-clustered CI",
             x = "Coefficient Estimate",
             y = NULL
           ) +
           theme_minimal(base_size = 10) +
           theme(legend.position = "none")
-        ggsave(file.path(opts$figures, "fig2_track2a_central_vs_local.png"), p2, width = 8.4, height = 4.2, dpi = 300)
+        ggsave(file.path(opts$figures, "fig2_track2a_central_vs_local.png"), p2, width = 9.0, height = 4.2, dpi = 300)
         message("[OK] Saved fig2_track2a_central_vs_local.png")
       }
     }, error = function(e) message(sprintf("[WARN] fig2 failed: %s", conditionMessage(e))))

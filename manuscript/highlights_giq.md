@@ -1,0 +1,5 @@
+- Four zero-paywall public datasets test when digital government builds trust.
+- In 47 economies (2006-2025), EGDI alone has no significant effect on trust.
+- EGDI interacts positively with WGI effectiveness (26.26, p = 0.005).
+- A 103-country 2020 cross-section replicates the interaction (28.03, p = 0.037).
+- Lead-one placebo signals slow institutional-digital co-evolution, not shocks.
