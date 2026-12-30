@@ -158,8 +158,22 @@ extract_cr2_row <- function(model, cluster_vec, label) {
   df_out <- as.data.frame(ct)
   df_out$term <- rownames(df_out)
   df_out$model <- label
-  df_out$ci_lb <- df_out$beta - qt(0.975, df = pmax(df_out$df, 1)) * df_out$SE
-  df_out$ci_ub <- df_out$beta + qt(0.975, df = pmax(df_out$df, 1)) * df_out$SE
+  if (!"df" %in% names(df_out)) {
+    if ("df_Satt" %in% names(df_out)) {
+      df_out$df <- as.numeric(df_out$df_Satt)
+    } else if ("df_t" %in% names(df_out)) {
+      df_out$df <- as.numeric(df_out$df_t)
+    } else {
+      df_out$df <- NA_real_
+    }
+  }
+  if (!"p_Satt" %in% names(df_out)) {
+    p_cand <- intersect(c("p_val", "p", "pval"), names(df_out))
+    df_out$p_Satt <- if (length(p_cand) > 0) as.numeric(df_out[[p_cand[1]]]) else NA_real_
+  }
+  df_safe <- ifelse(is.na(df_out$df) | df_out$df < 1, 1, df_out$df)
+  df_out$ci_lb <- df_out$beta - qt(0.975, df = df_safe) * df_out$SE
+  df_out$ci_ub <- df_out$beta + qt(0.975, df = df_safe) * df_out$SE
   df_out %>% select(model, term, beta, SE, df, ci_lb, ci_ub, p_Satt)
 }
 
