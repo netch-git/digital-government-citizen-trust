@@ -1,0 +1,27 @@
+dataset,variable,n_obs,n_countries,year_min,year_max,source
+open_macro_country_year,egdi,4633,194,2003,2026,UN EKAP + WB WGI/WDI
+open_macro_country_year,osi,4633,194,2003,2026,UN EKAP + WB WGI/WDI
+open_macro_country_year,epi,4633,194,2003,2026,UN EKAP + WB WGI/WDI
+open_macro_country_year,wgi_ge,5373,205,1996,2025,UN EKAP + WB WGI/WDI
+open_macro_country_year,wgi_composite,5508,207,1996,2025,UN EKAP + WB WGI/WDI
+open_macro_country_year,log_gdp_pc,5958,202,1996,2025,UN EKAP + WB WGI/WDI
+open_macro_country_year,internet_users_pct,5727,213,1996,2025,UN EKAP + WB WGI/WDI
+Track1_OECD_HSL_20yr,trust_gov,887,47,2006,2025,OECD.WISE.WDP DF_HSL_FWB
+Track1_OECD_HSL_20yr,trust_police,84,32,2006,2024,OECD.WISE.WDP DF_HSL_FWB
+Track1_OECD_HSL_20yr,corruption_pct,672,48,2012,2025,OECD.WISE.WDP DF_HSL_FWB
+Track1_OECD_HSL_20yr,egdi_lag1,909,48,2006,2025,OECD.WISE.WDP DF_HSL_FWB
+Track1_OECD_HSL_20yr,wgi_ge_lag1,909,48,2006,2025,OECD.WISE.WDP DF_HSL_FWB
+Track2a_OECD_Trust_Levels,trust_national_gov,50,32,2021,2023,OECD.GOV.GIP Trust Survey
+Track2a_OECD_Trust_Levels,trust_local_gov,51,32,2021,2023,OECD.GOV.GIP Trust Survey
+Track2a_OECD_Trust_Levels,trust_civil_service,52,32,2021,2023,OECD.GOV.GIP Trust Survey
+Track2a_OECD_Trust_Levels,service_satisfaction,49,32,2021,2023,OECD.GOV.GIP Trust Survey
+Track2a_OECD_Trust_Levels,responsiveness,48,28,2021,2023,OECD.GOV.GIP Trust Survey
+Track2b_Eurostat_Usage_x_Trust,trust_gov,479,30,2008,2025,Eurostat isoc_ciegi_ac x OECD HSL
+Track2b_Eurostat_Usage_x_Trust,egov_any_use,479,30,2008,2025,Eurostat isoc_ciegi_ac x OECD HSL
+Track2b_Eurostat_Usage_x_Trust,egov_info_oneway,371,30,2008,2021,Eurostat isoc_ciegi_ac x OECD HSL
+Track2b_Eurostat_Usage_x_Trust,egov_forms_twoway,371,30,2008,2021,Eurostat isoc_ciegi_ac x OECD HSL
+Track2b_Eurostat_Usage_x_Trust,egov_forms_twoway_lag1,368,29,2009,2022,Eurostat isoc_ciegi_ac x OECD HSL
+Track3_Global_107_CrossSec,trust_national_gov,106,106,2020,2020,Wellcome Global Monitor / OWID
+Track3_Global_107_CrossSec,egdi_lag1,104,104,2020,2020,Wellcome Global Monitor / OWID
+Track3_Global_107_CrossSec,wgi_ge_lag1,105,105,2020,2020,Wellcome Global Monitor / OWID
+Track3_Global_107_CrossSec,log_gdp_pc_lag1,104,104,2020,2020,Wellcome Global Monitor / OWID

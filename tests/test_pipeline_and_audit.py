@@ -57,8 +57,10 @@ class TestPipelineAndAuditGates(unittest.TestCase):
             "prompts/03_screening_and_coding_prompts.md",
             "prompts/04_manuscript_and_submission_prompts.md",
             "src/01_build_macro_master.py",
+            "src/01_build_open_panel_master.py",
             "src/02_meta_analysis.R",
             "src/03_oecd_panel.R",
+            "src/04_global_open_panel.R",
         ]
         for rel in files:
             p = REPO_ROOT / rel
@@ -67,8 +69,10 @@ class TestPipelineAndAuditGates(unittest.TestCase):
                 self.assertGreater(p.stat().st_size, 100, f"Too small: {rel}")
 
     def test_src_python_syntax_valid(self) -> None:
-        py_src = (REPO_ROOT / "src/01_build_macro_master.py").read_text(encoding="utf-8")
-        ast.parse(py_src)
+        for rel in ("src/01_build_macro_master.py", "src/01_build_open_panel_master.py"):
+            with self.subTest(script=rel):
+                py_src = (REPO_ROOT / rel).read_text(encoding="utf-8")
+                ast.parse(py_src, filename=rel)
 
     def test_notebooks_valid_nbformat4_badges_and_rules(self) -> None:
         for name in EXPECTED_NOTEBOOKS:
