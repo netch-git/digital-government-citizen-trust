@@ -14,7 +14,7 @@
 - **Target Journal**: *Government Information Quarterly* (Elsevier; Subscription / \$0 APC route)
 - **Article Type**: Full-length Research Article
 - **Word Count / Structure**: ~4,200 prose words (excluding tables and references); 6 tables (Table S1 + Tables 1–5); 4 figures (300 DPI); 80 DOI-verified BibTeX entries in archive
-- **OSF Preregistration**: https://osf.io/b8twn (embargoed until December 30, 2028; transparent amendment snapshot archived in `audited_outputs/osf_amendment_snapshot.md`)
+- **OSF Preregistration**: https://osf.io/b8twn (embargoed until December 30, 2028); **Amendment**: https://osf.io/dp5m3 (`audited_outputs/osf_amendment_snapshot.md`)
 - **Public Replication Archive**: https://github.com/netch-git/digital-government-citizen-trust
 
 ---
@@ -50,7 +50,7 @@ Key findings resolve several competing claims in the literature. In the 20-year 
 - **CRediT Author Statement:** **Koichi Yamane:** Conceptualization, Methodology, Software, Data Curation, Formal Analysis, Visualization, Writing – Original Draft, Writing – Review & Editing.
 - **Funding:** No external funding was received for this study.
 - **Competing Interests:** The author declares no competing financial or non-financial interests.
-- **Preregistration & Amendment Transparency:** The initial research protocol was preregistered on OSF (`https://osf.io/b8twn`, embargoed until December 30, 2028). Following a post-registration feasibility audit documenting severe selection bias in open-access-only bibliographic extraction, a timestamped amendment (`audited_outputs/osf_amendment_snapshot.md`) documents the transparent pivot to the four-layer official open-data design. An anonymized view-only link is provided for double-anonymous peer review.
+- **Preregistration & Amendment Transparency:** The initial research protocol was preregistered on OSF (`https://osf.io/b8twn`, embargoed until December 30, 2028). Following a post-registration feasibility audit documenting severe selection bias in open-access-only bibliographic extraction, a timestamped amendment (`https://osf.io/dp5m3`; `audited_outputs/osf_amendment_snapshot.md`) documents the transparent pivot to the four-layer official open-data design. An anonymized view-only link is provided for double-anonymous peer review.
 - **Data & Code Availability:** All empirical data come from free official public APIs (UN EKAP, World Bank WGI/WDI API v2, OECD SDMX, Eurostat JSON API, and OWID/Wellcome Global Monitor). All replication scripts, configuration files, audited CSV tables, 300 DPI figures, and automated verification checks are openly archived at `https://github.com/netch-git/digital-government-citizen-trust`.
 - **Declaration of Generative AI Use in Scientific Writing:** During preparation of this manuscript, generative AI tools were used strictly for pipeline code scaffolding, automated style and compliance auditing, and English language editing. The author reviewed, verified, and takes full responsibility for research design, primary-source citation verification, statistical execution, numerical reconciliation, and final text.
 

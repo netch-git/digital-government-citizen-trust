@@ -1,20 +1,18 @@
 # OSF 登録更新・匿名化リンク・プレプリント手順ガイド
 
-本プロジェクトではすでに親の事前登録 **`https://osf.io/b8twn`**（CC0 1.0 Universal、エンバーゴ期限：**2028年12月30日**）が凍結済みです。ここでは、今回の **Plan B（4層ゼロペイウォール・公的オープンデータ・パネル構成）** の透明な設計変更記録と、GIQ 盲査読提出用の匿名化ビューオンリーリンク、および任意でのプレプリント投稿手順をまとめます。
+本プロジェクトでは以下の2件の OSF 登録（CC0 1.0 Universal）を凍結済みです。
+
+- **親の事前登録**：`https://osf.io/b8twn`（エンバーゴ期限：**2028年12月30日**）
+- **Plan B 設計変更スナップショット（Amendment）**：`https://osf.io/dp5m3`（登録日時：2026年12月31日 10:35 JST、`osf_amendment_snapshot.md` 添付済み、承認メール確認後 Embargo 確定）
+
+ここでは、GIQ 盲査読提出用の匿名化ビューオンリーリンク発行と、任意でのプレプリント投稿手順をまとめます。
 
 ---
 
-## 1. 既存の事前登録 (`https://osf.io/b8twn`) へ設計変更スナップショットを追記する
+## 1. 親登録 (`https://osf.io/b8twn`) の承認・確認事項
 
-1. ブラウザで [https://osf.io/b8twn](https://osf.io/b8twn) にログインして開きます。
-2. 左メニューの **Files**（または関連プロジェクトの **Files** / **Resources**）または **Wiki** を開きます。
-3. **補足ファイル（推奨）**：
-   - リポジトリ内の [`audited_outputs/osf_amendment_snapshot.md`](../audited_outputs/osf_amendment_snapshot.md) をアップロードします（Drive の `MyDrive/digital-government-citizen-trust/audited_outputs/osf_amendment_snapshot.md` にも同じものが同期されています）。
-   - ※もし既存登録の **Resources** タブで **Add Resource** が使える場合は、**Materials** / **Data** / **Analytic Code** を登録して GitHub リポジトリ URL やファイル説明を紐づけておくと査読時の信頼性がさらに高まります。
-4. **Wiki（任意・分かりやすさ向上）**：
-   - `osf_amendment_snapshot.md` の先頭セクション（`# OSF Transparent Amendment Snapshot` 〜 `## 1. Rationale for Methodological Pivot (Plan B)`）を Wiki に貼り付けて保存します。
-5. **エンバーゴのまま維持**：
-   - 査読完了前は **Embargoed（2028年12月30日まで非公開）** のまま維持してください（公開すると盲査読中に著者名が検索される恐れがあります）。
+1. 登録時のメールに届いている **Pending approval（承認リンク）** をクリックし、`https://osf.io/dp5m3` を **Embargoed（非公開）** として確定してください。
+2. 査読完了前は **Embargoed（非公開）** のまま維持してください（公開すると盲査読中に著者名が検索される恐れがあります）。
 
 ---
 
