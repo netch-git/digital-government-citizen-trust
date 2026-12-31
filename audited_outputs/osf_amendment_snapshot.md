@@ -1,9 +1,9 @@
 # OSF Transparent Amendment Snapshot — Pivot to 4-Layer Open-Data Panel Design
 
 - **Parent Registration**: `https://osf.io/b8twn` (Embargoed until Dec 30, 2028)
-- **Amendment Snapshot Timestamp (UTC)**: `2026-12-30T06:20:05Z`
+- **Amendment Snapshot Timestamp (UTC)**: `2026-12-31T01:49:21Z`
 - **Random Seed**: `42`
-- **Verified BibTeX Reference Pool**: `74` DOI-verified entries (`manuscript/references.bib`)
+- **Verified BibTeX Reference Pool**: `80` DOI-verified entries (`manuscript/references.bib`)
 - **Primary Pipeline Scripts**: `src/01_build_open_panel_master.py` + `src/04_global_open_panel.R`
 
 ## 1. Rationale for Methodological Pivot (Plan B)
@@ -62,6 +62,6 @@ During post-registration feasibility auditing prior to confirmatory modeling, th
 | `audited_outputs/tables/table4_track2b_eurostat_channels.csv` | 3,767 | `f224571827acd723...` |
 | `audited_outputs/tables/table5_track3_global_107.csv` | 3,441 | `ddbd9407256dd937...` |
 | `audited_outputs/figures/fig1_track1_marginal_effects.png` | 166,166 | `ee9866f0a6e6a822...` |
-| `audited_outputs/figures/fig2_track2a_central_vs_local.png` | 81,095 | `1b30f00185d59e81...` |
+| `audited_outputs/figures/fig2_track2a_central_vs_local.png` | 84,762 | `115f5e1e2a08463e...` |
 | `audited_outputs/figures/fig3_track2b_oneway_vs_twoway.png` | 510,910 | `439b4bb3bc9c74da...` |
 | `audited_outputs/figures/fig4_track3_global_107_scatter.png` | 234,707 | `96628280defa716e...` |
